@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Simgram launcher icon background (from the Simgram O10 APK) -->
+    <color name="ic_launcher_background">#ffe9e9ee</color>
+</resources>
