@@ -45,9 +45,11 @@ import xyz.nextalone.nagram.NaConfig;
 
 public final class GitHubUpdater {
 
-    private static final String REPO = "exteraless/exteraless";
-    public static final String RELEASES_URL = "https://github.com/" + REPO + "/releases";
-    private static final String API = "https://api.github.com/repos/" + REPO;
+    // Simgram: releases come from our own server in the GitHub releases JSON format
+    // (static files under /android/updates/), never from upstream exteraless.
+    private static final String UPDATES = "https://app.31-76-111-109.sslip.io/android/updates";
+    public static final String RELEASES_URL = UPDATES + "/";
+    private static final String API = UPDATES;
     private static final long AUTO_INTERVAL = TimeUnit.HOURS.toMillis(6);
     private static final String PREFS = "exteraless_updater";
     private static final String KEY_LAST_CHECK = "last_check";
