@@ -27,15 +27,15 @@ import java.util.regex.Pattern;
  * (.sim, .nft, ... — list of zones, not hardcoded to one) resolve to a profile/channel,
  * otherwise open the domain page of the chain explorer in the in-app browser.
  *
- * Resolution: GET {BASE}/chain/api/resolve/{name} (JSON of sim_domain_resolve:
+ * Resolution (simgram-chain/RESOLVE_API.md): GET {BASE}/chain/api/resolve?name={name} (JSON:
  * target, user_id, channel_id, username), falls back to {BASE}/chain/api/domain/{name}.
- * Zones: built-in {sim, nft} plus the JSON array from {BASE}/chain/api/zones (cached).
+ * Zones: built-in {sim, nft, gram} plus {BASE}/chain/api/zones (cached).
  */
 public final class SimLinks {
 
     public static final String BASE = "https://app.31-76-111-109.sslip.io";
 
-    private static final String[] DEFAULT_ZONES = {"sim", "nft"};
+    private static final String[] DEFAULT_ZONES = {"sim", "nft", "gram"};
     private static final String PREFS = "simgram_links";
 
     private static volatile Set<String> zones;
@@ -96,7 +96,9 @@ public final class SimLinks {
                 LinkedHashSet<String> set = new LinkedHashSet<>();
                 Collections.addAll(set, DEFAULT_ZONES);
                 for (int i = 0; i < arr.length(); i++) {
-                    String s = arr.optString(i, "").trim().toLowerCase(Locale.ROOT);
+                    // [{"zone":"sim","title":..,"enabled":true}, ...] or ["sim", ...]
+                    JSONObject zo = arr.optJSONObject(i);
+                    String s = (zo != null ? zo.optString("zone", "") : arr.optString(i, "")).trim().toLowerCase(Locale.ROOT);
                     if (s.startsWith(".")) {
                         s = s.substring(1);
                     }
@@ -215,7 +217,7 @@ public final class SimLinks {
             String target = null;
             try {
                 String enc = Uri.encode(name);
-                JSONObject j = parse(httpGet(BASE + "/chain/api/resolve/" + enc));
+                JSONObject j = parse(httpGet(BASE + "/chain/api/resolve?name=" + enc));
                 if (j != null) {
                     target = targetFromResolve(j);
                 }
@@ -239,7 +241,8 @@ public final class SimLinks {
                 if (finalTarget != null && Browser.openAsInternalIntent(context, finalTarget)) {
                     return;
                 }
-                Browser.openInTelegramBrowser(context, BASE + "/chain/#/domain/" + Uri.encode(name), null);
+                // domain card: owner/price, or "domain is free" with a link to @SimDomainsBot
+                Browser.openInTelegramBrowser(context, BASE + "/chain/d/" + Uri.encode(name), null);
             });
         }, "SimResolve").start();
     }
