@@ -16,7 +16,7 @@
     <string name="OpenExteraSource">Исходный код</string>
     <string name="QrTitleLink">Ссылка</string>
     <string name="QrTitleWifi">Сеть Wi-Fi</string>
-    <string name="QrTitleLogin">Код входа в Telegram</string>
+    <string name="QrTitleLogin">Код входа в Simgram</string>
     <string name="QrTitleText">Отсканированный текст</string>
     <string name="QrWifiOpenSettings">Открыть настройки Wi-Fi</string>
     <string name="QrWifiCopyPassword">Скопировать пароль</string>
@@ -30,7 +30,7 @@
     <string name="AppIconNya" translatable="false">Nya</string>
     <string name="AppIconAyu" translatable="false">Ayu</string>
     <string name="AppIconQuack" translatable="false">Quack</string>
-    <string name="OpenExteraPreferences">Настройки exteraless</string>
+    <string name="OpenExteraPreferences">Настройки Simgram</string>
     <string name="OEDownloadEmojiPacks">Загружать наборы эмодзи</string>
     <string name="OEChooseSubtitles">Выбрать субтитры</string>
     <string name="OEDisableSubtitles">Выключить субтитры</string>

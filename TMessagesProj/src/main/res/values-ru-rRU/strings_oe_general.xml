@@ -67,7 +67,7 @@
     <string name="OEGeneralImportEtgDone">Импортировано настроек: %1$d</string>
     <string name="OEGeneralResetSettings">Сброс настроек</string>
     <string name="OEGeneralResetSettingsInfo">Все настройки вернутся к значениям по умолчанию, приложение перезапустится.</string>
-    <string name="OEGeneralResetSettingsDone">Настройки exteraless сброшены.</string>
+    <string name="OEGeneralResetSettingsDone">Настройки Simgram сброшены.</string>
     <string name="OEGeneralDeleteAccount">Удалить аккаунт</string>
     <string name="DeepLFormalityDefault">Тон: как есть</string>
     <string name="DeepLFormalityInformal">Тон: неформальный</string>
@@ -98,11 +98,11 @@
     <string name="OEGeneralContentCapture">Доступ системы к тексту на экране</string>
     <string name="OEGeneralContentCaptureInfo">Нужен для Live Translate на Pixel и системных подсказок. Пока выключено, система не видит текст чатов, а списки листаются плавнее.</string>
     <string name="OEGeneralMapsHeader">Карты</string>
-    <string name="OEGeneralUseOsmMapInfo">Выбор места и трансляции геопозиции рисуются тайлами OpenStreetMap вместо Google Maps. Превью локаций в сообщениях по-прежнему приходят с серверов Telegram.</string>
+    <string name="OEGeneralUseOsmMapInfo">Выбор места и трансляции геопозиции рисуются тайлами OpenStreetMap вместо Google Maps. Превью локаций в сообщениях по-прежнему приходят с серверов Simgram.</string>
     <string name="OEGeneralMapProvider">Провайдер карт</string>
     <string name="OEGeneralMapPreview">Превью локаций</string>
     <string name="OEGeneralMapDriftingFix">Исправлять смещение карты</string>
-    <string name="OECrashTitle">exteraless аварийно завершился</string>
+    <string name="OECrashTitle">Simgram аварийно завершился</string>
     <string name="OEGeneralNetworkHeader">Сеть</string>
     <string name="OEPrivacyFalseBottom">Двойное дно</string>
     <string name="OEPrivacyFalseBottomShowIn">Показывать в разделе «%1$s»</string>
@@ -117,7 +117,7 @@
     <string name="CloudConfigIncludeApiKeysDesc">Ключи API сервисов ИИ и перевода тоже попадут в облако.</string>
     <string name="OECloudTitle">Облако</string>
     <string name="OECloudHeroTitle">Настройки в облаке</string>
-    <string name="OECloudHeroText">Храните настройки exteraless в Telegram и восстанавливайте их на любом устройстве с этим аккаунтом.</string>
+    <string name="OECloudHeroText">Храните настройки Simgram в облаке и восстанавливайте их на любом устройстве с этим аккаунтом.</string>
     <string name="OECloudStatus">Состояние</string>
     <string name="OECloudLocal">Это устройство</string>
     <string name="OECloudRemote">Облако</string>
@@ -143,7 +143,7 @@
     <string name="OEAyuDeletedHeader">Удалённые в чате</string>
     <string name="OEAyuOtherHeader">Прочее</string>
     <string name="OEAyuDangerHeader">Опасная зона</string>
-    <string name="OEAyuSaveReadDateInfo">Запоминает, когда ваши сообщения прочитали и прослушали. Время видно в меню сообщения, если Telegram его не показывает.</string>
+    <string name="OEAyuSaveReadDateInfo">Запоминает, когда ваши сообщения прочитали и прослушали. Время видно в меню сообщения, если Simgram его не показывает.</string>
     <string name="OEAyuPlayedTodayAt">прослушано в %s</string>
     <string name="OEAyuPlayedYesterdayAt">прослушано вчера в %s</string>
     <string name="OEAyuPlayedDateTimeAt">прослушано %1$s в %2$s</string>
@@ -168,7 +168,7 @@
     <string name="OEAyuSaveInArchivedInfo">Удалённые и изменённые сообщения из чатов в архиве тоже сохраняются.</string>
     <string name="OEAyuDatabaseExport">Экспорт базы</string>
     <string name="OEAyuDatabaseImport">Импорт базы</string>
-    <string name="OEAyuDatabaseImportInfo">Удалённые и изменённые сообщения из файла добавятся к уже сохранённым. Подходят выгрузки exteraless и AyuGram. Медиа из другого приложения могут не открыться.</string>
+    <string name="OEAyuDatabaseImportInfo">Удалённые и изменённые сообщения из файла добавятся к уже сохранённым. Подходят выгрузки Simgram и AyuGram. Медиа из другого приложения могут не открыться.</string>
     <string name="OEAyuDatabaseImportDone">Добавлено сообщений: %1$d</string>
     <string name="OEAyuDatabaseImportFailed">Не удалось импортировать файл</string>
     <string name="OEAyuRegexReversed">Обратный</string>
@@ -190,7 +190,7 @@
     <string name="OEUpdaterAllReleases">Все релизы на GitHub</string>
     <string name="OELiteFollowSystemSaver">Как в системе</string>
     <string name="OELiteFollowSystemSaverInfo">Энергосбережение включается вместе с системным режимом экономии заряда.</string>
-    <string name="OEUnknownSettingsOption">В настройках exteraless нет такой опции.</string>
+    <string name="OEUnknownSettingsOption">В настройках Simgram нет такой опции.</string>
     <string name="OEQrNotFoundInImage">QR-код на изображении не найден</string>
     <string name="OEClearIncompleteDownloads">Очистить недокачанные файлы</string>
     <string name="OEClearIncompleteDownloadsTitle">Очистить недокачанные файлы?</string>

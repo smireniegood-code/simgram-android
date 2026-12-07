@@ -92,7 +92,7 @@
     <string name="SaveDeletedMessageForBot">Simpan di Obrolan Bot</string>
     <string name="HideArchive">Hapus \"Obrolan Diarsipkan\" dari Daftar Obrolan</string>
     <string name="ConfirmAllLinks">Tanya Sebelum Membuka Tautan Inline</string>
-    <string name="ConfirmAllLinksDescription">Menyertakan tautan internal Telegram seperti tautan t.me pada tombol inline bot.</string>
+    <string name="ConfirmAllLinksDescription">Menyertakan tautan internal Simgram seperti tautan t.me pada tombol inline bot.</string>
     <string name="TranslatorMinimizedChannel">Bar penerjemah telah diperkecil untuk saluran ini.</string>
     <string name="TranslatorMinimizedGroup">Bar penerjemah telah diperkecil untuk grup ini.</string>
     <string name="TranslatorMinimized">Bar penerjemah telah diperkecil untuk obrolan ini.</string>
@@ -294,9 +294,9 @@
     <string name="CameraInVideoMessagesAsk">Tanya</string>
     <string name="CameraSettings">Kamera</string>
     <string name="ContactNotes">Catatan</string>
-    <string name="PhoneNotOnTelegramInvite">Nomor telepon ini tidak ada di Telegram. **Undang &gt;**</string>
+    <string name="PhoneNotOnTelegramInvite">Nomor telepon ini tidak ada di Simgram. **Undang &gt;**</string>
     <string name="PhoneAlreadyInContacts">Nomor telepon ini sudah ada di kontak Anda. **Lihat &gt;**</string>
-    <string name="PhoneOnTelegram">Nomor telepon ini ada di Telegram.</string>
+    <string name="PhoneOnTelegram">Nomor telepon ini ada di Simgram.</string>
     <string name="SIMCard">Kartu SIM</string>
     <string name="DeviceAccount">Perangkat</string>
     <string name="ApiKeyNotSet">Kunci API belum dikonfigurasi.</string>

@@ -18,7 +18,7 @@
     <string name="OEChatsCameraTypeCamera2">Camera2</string>
     <string name="OEChatsCameraStabilization">التثبيت</string>
     <string name="OEChatsCameraTypeCameraX">CameraX</string>
-    <string name="OEChatsCameraTypeTelegram">Telegram (جديد)</string>
+    <string name="OEChatsCameraTypeTelegram">Simgram (جديد)</string>
     <string name="OEChatsCameraMirrorMode">وضع المرآة</string>
     <string name="OEChatsStartWithWideAngle">البدء بالعدسة واسعة الزاوية</string>
     <string name="OEChatsExtendedFps">نطاق موسّع لمعدل الإطارات</string>
@@ -139,15 +139,15 @@
     <string name="OEChatsHdrPhotosInfo">عرض صور HDR بكامل السطوع. أوقف هذا الخيار إذا بدت الصور داكنة.</string>
     <string name="SendLockedCustomEmojiAsSticker">إيموجي Premium كملصقات</string>
     <string name="SendLockedCustomEmojiAsStickerInfo">بدون Premium، تُرسل إيموجي Premium كملصقات عادية. يُدعم فقط إيموجي WebP وWebM.</string>
-    <string name="OEChatsTranslateInSheet">نافذة ترجمة Telegram</string>
+    <string name="OEChatsTranslateInSheet">نافذة ترجمة Simgram</string>
     <string name="OEChatsTranslateInSheetInfo">تفتح الترجمة النافذة من التطبيق الرسمي مع إمكانية تبديل المزوّد</string>
     <string name="OEChatsInlineMath">نتائج الحساب المضمّنة</string>
     <string name="OEChatsInlineMathInfo">اكتب تعبيرًا ثم «=» لرؤية النتيجة، واضغط المسافة لإدراجها.</string>
     <string name="OEChatsInlineMathCurrency">العملات عبر @calcmulabot</string>
     <string name="OEChatsInlineMathCurrencyInfo">تُرسل التعبيرات التي تحتوي على عملات مثل «10 usd to rub =» إلى @calcmulabot للحصول على سعر الصرف.</string>
     <string name="OEChatsInlineMathAnnouncement">النتيجة: %1$s</string>
-    <string name="OELocalPremiumInfo">تُرسل إيموجي Premium كروابط يعرضها exteraless والعملاء الآخرون الداعمون لذلك كإيموجي حقيقية. أما ميزات Premium الأخرى فتعمل على هذا الجهاز فقط.</string>
-    <string name="OELocalPremiumEmojiHint">ليس لديك **Telegram Premium**، لذا سيُرسل هذا الإيموجي كرابط: سيراه فقط مستخدمو **exteraless** والعملاء الداعمون لذلك.</string>
+    <string name="OELocalPremiumInfo">تُرسل إيموجي Premium كروابط يعرضها Simgram والعملاء الآخرون الداعمون لذلك كإيموجي حقيقية. أما ميزات Premium الأخرى فتعمل على هذا الجهاز فقط.</string>
+    <string name="OELocalPremiumEmojiHint">ليس لديك **Simgram Premium**، لذا سيُرسل هذا الإيموجي كرابط: سيراه فقط مستخدمو **Simgram** والعملاء الداعمون لذلك.</string>
     <string name="OEChatsSections">الأقسام</string>
     <string name="OEChatsMenus">القوائم والأزرار</string>
     <string name="OEChatsMenusInfo">قوائم المحادثة والرسائل وعارض الوسائط</string>

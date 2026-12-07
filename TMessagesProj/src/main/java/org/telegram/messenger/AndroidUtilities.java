@@ -1500,6 +1500,8 @@ public class AndroidUtilities {
         }
         if ((mask & Linkify.WEB_URLS) != 0) {
             gatherLinks(links, text, LinkifyPort.WEB_URL, new String[]{"http://", "https://", "tg://", "tonsite://"}, sUrlMatchFilter, internalOnly);
+            // Simgram: name.sim / name.nft ... domains (not real TLDs, LinkifyPort skips them)
+            gatherLinks(links, text, app.simgram.links.SimLinks.domainPattern(), new String[]{"https://"}, sUrlMatchFilter, false);
         }
         pruneOverlaps(links);
         if (links.size() == 0) {

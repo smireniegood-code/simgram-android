@@ -391,6 +391,10 @@ public class Browser {
             return;
         }
         FeedReports.pendingLink.opened(uri.toString()); // a chat's open_link, sent at the open
+        // Simgram: our pages and name.<zone> domains open inside the app.
+        if (app.simgram.links.SimLinks.tryOpen(context, uri, inCaseLoading)) {
+            return;
+        }
         if (!keepWebAuthTokens) {
             uri = withoutWebAuthTokens(uri);
         }

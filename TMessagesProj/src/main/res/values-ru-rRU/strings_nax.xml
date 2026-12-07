@@ -103,7 +103,7 @@
     <string name="SaveDeletedMessageForBot">Сохранять в чатах с ботами</string>
     <string name="HideArchive">Удалить архивные чаты из списка чатов</string>
     <string name="ConfirmAllLinks">Спрашивать перед открытием встроенных ссылок</string>
-    <string name="ConfirmAllLinksDescription">Включая внутренние ссылки Telegram, такие как ссылки t.me во встроенных кнопках ботов.</string>
+    <string name="ConfirmAllLinksDescription">Включая внутренние ссылки Simgram, такие как ссылки t.me во встроенных кнопках ботов.</string>
     <string name="TranslatorMinimizedChannel">Панель переводчика для этого канала была свёрнута.</string>
     <string name="TranslatorMinimizedGroup">Панель переводчика для этой группы была свёрнута.</string>
     <string name="TranslatorMinimized">Панель переводчика для этого чата была свёрнута.</string>
@@ -311,9 +311,9 @@
     <string name="CameraInVideoMessagesAsk">Спрашивать</string>
     <string name="CameraSettings">Камера</string>
     <string name="ContactNotes">Заметки</string>
-    <string name="PhoneNotOnTelegramInvite">Этого номера телефона нет в Telegram. **Пригласить &gt;**</string>
+    <string name="PhoneNotOnTelegramInvite">Этого номера телефона нет в Simgram. **Пригласить &gt;**</string>
     <string name="PhoneAlreadyInContacts">Этот номер телефона уже есть в ваших контактах. **Просмотреть &gt;**</string>
-    <string name="PhoneOnTelegram">Этот номер телефона есть в Telegram.</string>
+    <string name="PhoneOnTelegram">Этот номер телефона есть в Simgram.</string>
     <string name="SIMCard">SIM-карта</string>
     <string name="DeviceAccount">Устройство</string>
     <string name="ApiKeyNotSet">Ключ API не настроен.</string>

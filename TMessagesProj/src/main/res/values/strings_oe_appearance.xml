@@ -144,7 +144,7 @@
     <string name="OEAppearanceHideSettingsSections">Hide Settings Sections</string>
     <string name="OEBottomNavigationBar">Bottom Bar</string>
     <string name="OEProfileMusicDesign">Profile Music</string>
-    <string name="OEProfileMusicUseOfficial">Telegram Style</string>
+    <string name="OEProfileMusicUseOfficial">Simgram Style</string>
     <string name="OEProfileMusicUseOfficialInfo">Show the track under the avatar, like in the official app?</string>
     <string name="OEProfileMusicUseCard">Card</string>
     <string name="OEProfileMusicUseCardInfo">Show the track as a card below the profile header?</string>

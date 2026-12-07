@@ -105,7 +105,7 @@
     <string name="channelLabel">канал</string>
     <string name="MutualContact">Взаємний контакт</string>
     <string name="MutualContactDescription">Цей контакт є взаємним контактом.</string>
-    <string name="DatacenterStatusAbout">Перевірте стан **дата-центрів** Telegram.</string>
+    <string name="DatacenterStatusAbout">Перевірте стан **дата-центрів** Simgram.</string>
     <string name="DatacenterStatus">Стан дата-центрів</string>
     <string name="enhancedFileLoader">Збільшити швидкість завантаження</string>
     <string name="mapDriftingFixForGoogleMaps">Виправити дрейф карт Google в Китаї</string>
@@ -151,7 +151,7 @@
     <string name="ClearRecentChats">Очистити недавні чати</string>
     <string name="ClearRecentChatAlert">Ви хочете очистити останні чати?</string>
     <string name="CloudConfig">Налаштування хмарного Сховища</string>
-    <string name="CloudConfigDesc">Збережіть свої N-налаштування у хмарі Telegram.</string>
+    <string name="CloudConfigDesc">Збережіть свої N-налаштування у хмарі Simgram.</string>
     <string name="CloudConfigSyncDate">Остання синхронізація: %s, хмара: %s</string>
     <string name="CloudConfigSyncDateNever">ніколи</string>
     <string name="CloudConfigSync">Синхронізувати до хмари</string>

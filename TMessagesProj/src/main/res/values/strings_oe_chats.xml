@@ -25,7 +25,7 @@
     <string name="OEChatsCameraTypeCamera2">Camera2</string>
     <string name="OEChatsCameraStabilization">Stabilization</string>
     <string name="OEChatsCameraTypeCameraX">CameraX</string>
-    <string name="OEChatsCameraTypeTelegram">Telegram (new)</string>
+    <string name="OEChatsCameraTypeTelegram">Simgram (new)</string>
     <string name="OEChatsCameraMirrorMode">Mirror Mode</string>
     <string name="OEChatsStartWithWideAngle">Start with Wide Angle</string>
     <string name="OEChatsExtendedFps">Extended FPS Range</string>
@@ -151,7 +151,7 @@
     <string name="SendLockedCustomEmojiAsSticker">Premium Emoji as Stickers</string>
     <string name="SendLockedCustomEmojiAsStickerInfo">Without Premium, premium emoji are sent as regular stickers. Only WebP and WebM emoji are supported.</string>
     <string name="PhotoEditorTypefaceOswald" translatable="false">Oswald</string>
-    <string name="OEChatsTranslateInSheet">Telegram Translation Window</string>
+    <string name="OEChatsTranslateInSheet">Simgram Translation Window</string>
     <string name="OEChatsTranslateInSheetInfo">Translate opens the sheet from the official app with a provider switch</string>
     <string name="OEChatsInlineMath">Inline math results</string>
     <string name="OEChatsInlineMathInfo">Type an expression and “=” to see the result, press Space to insert it.</string>
@@ -178,8 +178,8 @@
     <string name="OEInlineDocPercent">Percentages and shorthands</string>
     <string name="OEInlineTapToCopy">Tap an example to copy it.</string>
     <string name="OEChatsInlineMathAnnouncement">Result: %1$s</string>
-    <string name="OELocalPremiumInfo">Premium emoji are sent as links that exteraless and other clients that support this show as the real emoji. Other Premium features work only on this device.</string>
-    <string name="OELocalPremiumEmojiHint">You don\'t have **Telegram Premium**, so this emoji is sent as a link: only users of **exteraless** and clients that support this will see it.</string>
+    <string name="OELocalPremiumInfo">Premium emoji are sent as links that Simgram and other clients that support this show as the real emoji. Other Premium features work only on this device.</string>
+    <string name="OELocalPremiumEmojiHint">You don\'t have **Simgram Premium**, so this emoji is sent as a link: only users of **Simgram** and clients that support this will see it.</string>
     <string name="OEChatsSections">Sections</string>
     <string name="OEChatsMenus">Menus and Buttons</string>
     <string name="OEChatsMenusInfo">Chat, message and media viewer menus</string>

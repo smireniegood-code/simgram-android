@@ -1291,6 +1291,9 @@ public class LocaleController {
                     name = null;
                 }
                 if (name != null && name.equals("string") && value != null && attrName != null && value.length() != 0 && attrName.length() != 0) {
+                    if (!preserveEscapes) {
+                        value = simgramBrand(value);
+                    }
                     stringMap.put(attrName, value);
                     name = null;
                     value = null;
@@ -1494,12 +1497,23 @@ public class LocaleController {
         return getStringInternal(key, null, 0, res);
     }
 
+    private static final java.util.regex.Pattern SIMGRAM_BRAND = java.util.regex.Pattern.compile(
+            "(?<![@/\\w.])(?:Telegram|exteraless)(?!\\w)(?!\\.(?:org|me)\\b)");
+
+    /** Simgram: облачные языковые пакеты сервера — бренд приложения «Telegram» показываем как «Simgram». */
+    public static String simgramBrand(String value) {
+        if (value == null || (value.indexOf("Telegram") < 0 && value.indexOf("exteraless") < 0)) {
+            return value;
+        }
+        return SIMGRAM_BRAND.matcher(value).replaceAll("Simgram");
+    }
+
     /** Имя форка. */
     public static String getAppName() {
         try {
             return ApplicationLoader.applicationContext.getString(R.string.OpenExtera);
         } catch (Exception ignore) {
-            return "exteraless";
+            return "Simgram";
         }
     }
 

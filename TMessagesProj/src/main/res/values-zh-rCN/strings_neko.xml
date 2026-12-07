@@ -105,7 +105,7 @@
     <string name="channelLabel">频道</string>
     <string name="MutualContact">双向联系人</string>
     <string name="MutualContactDescription">此联系人为双向联系人。</string>
-    <string name="DatacenterStatusAbout">检查 Telegram 的**数据中心**的状态。</string>
+    <string name="DatacenterStatusAbout">检查 Simgram 的**数据中心**的状态。</string>
     <string name="DatacenterStatus">数据中心状态</string>
     <string name="enhancedFileLoader">下载加速</string>
     <string name="mapDriftingFixForGoogleMaps">修复 Google 地图在中国的漂移问题</string>
@@ -147,12 +147,12 @@
     <string name="EmojiSetApplied">Emoji 包已应用。</string>
     <string name="EmojiSetAppliedInfo">%1$s 现在是您的 Emoji 包。</string>
     <string name="EmojiSetAlreadyApplied">Emoji 包已经被应用。</string>
-    <string name="ProviderTelegramAPI">Telegram API</string>
+    <string name="ProviderTelegramAPI">Simgram API</string>
     <string name="RecentChats">最近聊天</string>
     <string name="ClearRecentChats">清除最近聊天</string>
     <string name="ClearRecentChatAlert">您确定要清除您的最近聊天吗？</string>
     <string name="CloudConfig">云设置</string>
-    <string name="CloudConfigDesc">保存 N-设置 到 Telegram 云。</string>
+    <string name="CloudConfigDesc">保存 N-设置 到 Simgram 云。</string>
     <string name="CloudConfigSyncDate">最后同步：%s，云端：%s</string>
     <string name="CloudConfigSyncDateNever">从未</string>
     <string name="CloudConfigSync">同步到云端</string>

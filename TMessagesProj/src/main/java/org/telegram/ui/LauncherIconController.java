@@ -9,13 +9,23 @@ import org.telegram.messenger.R;
 
 public class LauncherIconController {
     public static void tryFixLauncherIconIfNeeded() {
+        // Simgram: альтернативные иконки (exteraless/Telegram и пр.) убраны из выбора.
+        // Если раньше была выбрана чужая — возвращаем иконку Simgram.
         for (LauncherIcon icon : LauncherIcon.values()) {
-            if (isEnabled(icon)) {
+            if (icon != LauncherIcon.EXTERALESS && isEnabled(icon)) {
+                setIcon(LauncherIcon.EXTERALESS);
                 return;
             }
         }
-
+        if (isEnabled(LauncherIcon.EXTERALESS)) {
+            return;
+        }
         setIcon(LauncherIcon.EXTERALESS);
+    }
+
+    /** Simgram: в выборе показывается только своя иконка. */
+    public static boolean isSelectable(LauncherIcon icon) {
+        return icon == LauncherIcon.EXTERALESS;
     }
 
     public static boolean isEnabled(LauncherIcon icon) {

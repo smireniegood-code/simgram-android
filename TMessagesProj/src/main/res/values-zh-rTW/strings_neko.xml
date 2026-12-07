@@ -105,7 +105,7 @@
     <string name="channelLabel">頻道</string>
     <string name="MutualContact">雙向聯絡人</string>
     <string name="MutualContactDescription">此聯絡人為雙向聯絡人。</string>
-    <string name="DatacenterStatusAbout">檢查 Telegram **資料中心**的狀態。</string>
+    <string name="DatacenterStatusAbout">檢查 Simgram **資料中心**的狀態。</string>
     <string name="DatacenterStatus">資料中心狀態</string>
     <string name="enhancedFileLoader">下載加速</string>
     <string name="mapDriftingFixForGoogleMaps">修正在中國使用 Google 地圖時的定位飄移問題</string>
@@ -151,7 +151,7 @@
     <string name="ClearRecentChats">清除最近聊天</string>
     <string name="ClearRecentChatAlert">您確定要清除您的最近聊天嗎？</string>
     <string name="CloudConfig">雲端設定</string>
-    <string name="CloudConfigDesc">儲存 N-設定至 Telegram 雲端。</string>
+    <string name="CloudConfigDesc">儲存 N-設定至 Simgram 雲端。</string>
     <string name="CloudConfigSyncDate">最後同步：%s，雲端：%s</string>
     <string name="CloudConfigSyncDateNever">從未</string>
     <string name="CloudConfigSync">同步到雲端</string>

@@ -105,7 +105,7 @@
     <string name="channelLabel">saluran</string>
     <string name="MutualContact">Kontak bersama</string>
     <string name="MutualContactDescription">Kontak ini merupakan kontak bersama.</string>
-    <string name="DatacenterStatusAbout">Periksa status **pusat data** Telegram.</string>
+    <string name="DatacenterStatusAbout">Periksa status **pusat data** Simgram.</string>
     <string name="DatacenterStatus">Status Pusat Data</string>
     <string name="enhancedFileLoader">Peningkatan Kecepatan Unduhan</string>
     <string name="mapDriftingFixForGoogleMaps">Perbaiki Pergerakan Google Maps di China</string>
@@ -147,12 +147,12 @@
     <string name="EmojiSetApplied">Kumpulan emoji diterapkan.</string>
     <string name="EmojiSetAppliedInfo">%1$s sekarang sudah menjadi kumpulan emoji Anda.</string>
     <string name="EmojiSetAlreadyApplied">Kumpulan emoji sudah diterapkan.</string>
-    <string name="ProviderTelegramAPI">API Telegram</string>
+    <string name="ProviderTelegramAPI">API Simgram</string>
     <string name="RecentChats">Obrolan terbaru</string>
     <string name="ClearRecentChats">Bersihkan obrolan terbaru</string>
     <string name="ClearRecentChatAlert">Apakah Anda ingin membersihkan obrolan terbaru Anda?</string>
     <string name="CloudConfig">Pengaturan Cloud</string>
-    <string name="CloudConfigDesc">Simpan Pengaturan-N Anda ke cloud Telegram.</string>
+    <string name="CloudConfigDesc">Simpan Pengaturan-N Anda ke cloud Simgram.</string>
     <string name="CloudConfigSyncDate">Terakhir disinkronkan: %s, cloud: %s</string>
     <string name="CloudConfigSyncDateNever">tidak pernah</string>
     <string name="CloudConfigSync">Sinkronkan ke cloud</string>

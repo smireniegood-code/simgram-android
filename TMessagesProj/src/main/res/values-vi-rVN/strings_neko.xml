@@ -105,7 +105,7 @@
     <string name="channelLabel">kênh</string>
     <string name="MutualContact">Liên hệ chung</string>
     <string name="MutualContactDescription">Người này là người liên hệ chung.</string>
-    <string name="DatacenterStatusAbout">Kiểm tra trạng thái của Telegram\'s **Trung tâm dữ liệu**.</string>
+    <string name="DatacenterStatusAbout">Kiểm tra trạng thái của Simgram\'s **Trung tâm dữ liệu**.</string>
     <string name="DatacenterStatus">Trạng thái trung tâm dữ liệu</string>
     <string name="enhancedFileLoader">Tăng tốc độ tải xuống</string>
     <string name="mapDriftingFixForGoogleMaps">Sửa lỗi google maps cho trung quốc</string>
@@ -151,7 +151,7 @@
     <string name="ClearRecentChats">Xóa các cuộc trò chuyện gần đây</string>
     <string name="ClearRecentChatAlert">Bạn có muốn xóa các cuộc trò chuyện gần đây không?</string>
     <string name="CloudConfig">Cài đặt đám mây</string>
-    <string name="CloudConfigDesc">Lưu Cài đặt NagramX của bạn vào đám mây Telegram.</string>
+    <string name="CloudConfigDesc">Lưu Cài đặt NagramX của bạn vào đám mây Simgram.</string>
     <string name="CloudConfigSyncDate">Lần đồng bộ cuối: %s, đám mây: %s</string>
     <string name="CloudConfigSyncDateNever">không bao giờ</string>
     <string name="CloudConfigSync">Đồng bộ lên cloud</string>

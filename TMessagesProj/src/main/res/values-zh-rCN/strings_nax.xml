@@ -9,7 +9,7 @@
     <string name="ClearMessageDatabase">清除消息数据库</string>
     <string name="ClearMessageDatabaseNotification">消息数据库已清除</string>
     <string name="CustomDeletedMark">自定义已删除消息标记</string>
-    <string name="HidePremiumSection">在设置中隐藏 Telegram Premium</string>
+    <string name="HidePremiumSection">在设置中隐藏 Simgram Premium</string>
     <string name="HideHelpSection">在设置中隐藏帮助</string>
     <string name="ProviderLLMTranslator">AI 翻译</string>
     <string name="LlmApiUrl">API URL</string>
@@ -92,7 +92,7 @@
     <string name="SaveDeletedMessageForBot">在机器人聊天中保存</string>
     <string name="HideArchive">移除聊天列表中的\"已归档聊天\"</string>
     <string name="ConfirmAllLinks">打开内联链接前确认</string>
-    <string name="ConfirmAllLinksDescription">启用后，打开所有内联链接（包括 Telegram 内部链接，例如机器人内联按钮中的 t.me 链接）前，都会询问是否确认。</string>
+    <string name="ConfirmAllLinksDescription">启用后，打开所有内联链接（包括 Simgram 内部链接，例如机器人内联按钮中的 t.me 链接）前，都会询问是否确认。</string>
     <string name="TranslatorMinimizedChannel">翻译栏已为此频道最小化。</string>
     <string name="TranslatorMinimizedGroup">翻译栏已为此群组最小化。</string>
     <string name="TranslatorMinimized">翻译栏已为此聊天最小化。</string>
@@ -302,7 +302,7 @@
     <string name="ContactNotes">备注</string>
     <string name="PhoneNotOnTelegramInvite">该号码未在Telegram注册。**邀请 &gt;**</string>
     <string name="PhoneAlreadyInContacts">此电话号码已在您的联系人中。**查看 &gt;**</string>
-    <string name="PhoneOnTelegram">此电话号码已在 Telegram 上。</string>
+    <string name="PhoneOnTelegram">此电话号码已在 Simgram 上。</string>
     <string name="SIMCard">SIM 卡</string>
     <string name="DeviceAccount">设备</string>
     <string name="ApiKeyNotSet">API 密钥未配置。</string>

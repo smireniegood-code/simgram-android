@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simgram icon as one flat drawable: visible 72x72 part of the adaptive icon (background + mark). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group android:translateX="-18" android:translateY="-18">
+        <clip-path android:pathData="M54,18 A36,36 0 1,1 53.99,18 Z"/>
+        <path android:pathData="M0,0h108v108h-108z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="108"
+                    android:startColor="#FFFFFFFF" android:endColor="#FFE4E8F0"/>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M39,31 L75,54 L51.5,54 L39,46 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="39" android:startY="31" android:endX="75" android:endY="54"
+                    android:startColor="#FF00E5D8" android:endColor="#FF1C9FEA"/>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M39,77 L39,62 L51.5,54 L75,54 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="39" android:startY="77" android:endX="75" android:endY="54"
+                    android:startColor="#FF27B8F2" android:endColor="#FF1565D0"/>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M51.5,54 L75,54 L65,58.6 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="63" android:startY="54" android:endX="63" android:endY="58.6"
+                    android:startColor="#400A2A6B" android:endColor="#000A2A6B"/>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

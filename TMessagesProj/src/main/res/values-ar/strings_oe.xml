@@ -11,7 +11,7 @@
     <string name="OpenExteraSource">الشيفرة المصدرية</string>
     <string name="QrTitleLink">رابط</string>
     <string name="QrTitleWifi">شبكة Wi-Fi</string>
-    <string name="QrTitleLogin">رمز تسجيل الدخول إلى Telegram</string>
+    <string name="QrTitleLogin">رمز تسجيل الدخول إلى Simgram</string>
     <string name="QrTitleText">نص ممسوح</string>
     <string name="QrWifiOpenSettings">فتح إعدادات Wi-Fi</string>
     <string name="QrWifiCopyPassword">نسخ كلمة المرور</string>
@@ -19,7 +19,7 @@
     <string name="QrWifiUnknownNetwork">اسم الشبكة غير موجود في الرمز</string>
     <string name="QrLoginHint">هذا الرمز يسجّل الدخول إلى حساب. استخدم الإعدادات ← الأجهزة ← ربط جهاز سطح المكتب، فهذه الشاشة تتحقق من الرمز وتحمي حسابك.</string>
     <string name="QrLoginConfirm">هذا الرمز يسجّل دخول جهاز جديد إلى حسابك. اسمح بذلك فقط إذا كنت تسجّل الدخول بنفسك على جهازك.</string>
-    <string name="OpenExteraPreferences">تفضيلات exteraless</string>
+    <string name="OpenExteraPreferences">تفضيلات Simgram</string>
     <string name="OEDownloadEmojiPacks">تنزيل حزم الإيموجي</string>
     <string name="OESubtitles">الترجمة المصاحبة</string>
     <string name="OEChooseSubtitles">اختيار الترجمة المصاحبة</string>

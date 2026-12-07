@@ -58,8 +58,10 @@ public class OpenExteraSettingsActivity extends BaseNekoSettingsActivity {
         otherRow = addRow("other");
         categoriesDividerRow = addRow();
 
+        // Simgram: своего канала пока нет, дизайн-кредиты exteraless убраны из UI
+        // (лицензия и копирайты остаются в исходниках).
         linksHeaderRow = addRow("linksHeader");
-        channelRow = addRow("channel");
+        channelRow = -1;
         sourceRow = addRow("source");
         linksDividerRow = addRow();
     }
@@ -180,10 +182,10 @@ public class OpenExteraSettingsActivity extends BaseNekoSettingsActivity {
         } else if (position == otherRow) {
             presentFragment(new OpenExteraOtherActivity());
         } else if (position == channelRow) {
-            getMessagesController().openByUserName("exteraless", this, 1);
+            // нет канала
         } else if (position == sourceRow) {
             org.telegram.messenger.browser.Browser.openUrl(getParentActivity(),
-                    "https://github.com/exteraless/exteraless");
+                    "https://github.com/smireniegood-code/simgram-android");
         }
     }
 
@@ -233,7 +235,7 @@ public class OpenExteraSettingsActivity extends BaseNekoSettingsActivity {
                         cell.setTextAndIcon(getString(R.string.OpenExteraOther), R.drawable.msg_fave, false);
                     } else if (position == channelRow) {
                         cell.setTextAndValueAndIcon(getString(R.string.ProfileChannel),
-                                "@exteraless", R.drawable.msg_channel, true);
+                                "", R.drawable.msg_channel, true);
                     } else if (position == sourceRow) {
                         cell.setTextAndValueAndIcon(getString(R.string.OpenExteraSource),
                                 "GitHub", R.drawable.msg_language, false);

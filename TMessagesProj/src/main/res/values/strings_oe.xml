@@ -18,7 +18,7 @@
     <string name="OpenExteraSource">Source Code</string>
     <string name="QrTitleLink">Link</string>
     <string name="QrTitleWifi">Wi-Fi network</string>
-    <string name="QrTitleLogin">Telegram login code</string>
+    <string name="QrTitleLogin">Simgram login code</string>
     <string name="QrTitleText">Scanned text</string>
     <string name="QrWifiOpenSettings">Open Wi-Fi settings</string>
     <string name="QrWifiCopyPassword">Copy password</string>
@@ -56,7 +56,7 @@
     <string name="AppIconInfoPremium"><!-- сюда подпись --></string>
     <string name="AppIconInfoTurbo"><!-- сюда подпись --></string>
     <string name="AppIconInfoNox"><!-- сюда подпись --></string>
-    <string name="OpenExteraPreferences">exteraless Preferences</string>
+    <string name="OpenExteraPreferences">Simgram Preferences</string>
     <string name="OEDownloadEmojiPacks">Download emoji packs</string>
 
     <string name="OESubtitles">Subtitles</string>
@@ -87,7 +87,7 @@
     <string name="OEEnergyProfilerShareLast">Share last energy report</string>
     <string name="OEPluginToggleLogShare">Share plugin toggle log</string>
     <string name="OEProfileIdDate">Registration and join date</string>
-    <string name="OEProfileAccountCreated">**%1$s** joined Telegram %2$s</string>
+    <string name="OEProfileAccountCreated">**%1$s** joined Simgram %2$s</string>
     <string name="OEProfileJoinedChat">You joined **%1$s** on %2$s</string>
     <string name="OEProfileJoinedChannel">You subscribed to **%1$s** on %2$s</string>
     <string name="OEProfileChatCreated">**%1$s** was created on %2$s</string>

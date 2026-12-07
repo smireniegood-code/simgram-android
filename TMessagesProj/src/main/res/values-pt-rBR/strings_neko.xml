@@ -105,7 +105,7 @@
     <string name="channelLabel">canal</string>
     <string name="MutualContact">Contato comum</string>
     <string name="MutualContactDescription">Este é um contato em comum.</string>
-    <string name="DatacenterStatusAbout">Verifique o status dos **datacenters** do Telegram.</string>
+    <string name="DatacenterStatusAbout">Verifique o status dos **datacenters** do Simgram.</string>
     <string name="DatacenterStatus">Status do datacenter</string>
     <string name="enhancedFileLoader">Aumentar velocidade de download</string>
     <string name="mapDriftingFixForGoogleMaps">Corrigir desvio do Google Maps na China</string>
@@ -147,12 +147,12 @@
     <string name="EmojiSetApplied">Pacote de emojis aplicado.</string>
     <string name="EmojiSetAppliedInfo">%1$s é agora o seu pacote de emojis.</string>
     <string name="EmojiSetAlreadyApplied">Pacote de emojis já aplicado.</string>
-    <string name="ProviderTelegramAPI">API do Telegram</string>
+    <string name="ProviderTelegramAPI">API do Simgram</string>
     <string name="RecentChats">Chats recentes</string>
     <string name="ClearRecentChats">Limpar chats recentes</string>
     <string name="ClearRecentChatAlert">Deseja limpar suas conversas recentes?</string>
     <string name="CloudConfig">Configurações da nuvem</string>
-    <string name="CloudConfigDesc">Salve suas N-Configurações na nuvem do Telegram.</string>
+    <string name="CloudConfigDesc">Salve suas N-Configurações na nuvem do Simgram.</string>
     <string name="CloudConfigSyncDate">Última sincronização: %s, nuvem: %s</string>
     <string name="CloudConfigSyncDateNever">nunca</string>
     <string name="CloudConfigSync">Sincronizar com a nuvem</string>

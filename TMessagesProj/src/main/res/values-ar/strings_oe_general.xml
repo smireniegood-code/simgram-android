@@ -52,7 +52,7 @@
     <string name="OEGeneralImportEtgDone">تم استيراد الإعدادات: %1$d</string>
     <string name="OEGeneralResetSettings">إعادة تعيين الإعدادات</string>
     <string name="OEGeneralResetSettingsInfo">ستُعاد جميع الإعدادات إلى قيمها الافتراضية وسيُعاد تشغيل التطبيق.</string>
-    <string name="OEGeneralResetSettingsDone">تمت إعادة تعيين تفضيلات exteraless.</string>
+    <string name="OEGeneralResetSettingsDone">تمت إعادة تعيين تفضيلات Simgram.</string>
     <string name="OEGeneralDeleteAccount">حذف الحساب</string>
     <string name="DeepLFormalityDefault">النبرة: كما هي</string>
     <string name="DeepLFormalityInformal">النبرة: غير رسمية</string>
@@ -81,11 +81,11 @@
     <string name="OEGeneralContentCapture">مشاركة محتوى الشاشة مع Android</string>
     <string name="OEGeneralContentCaptureInfo">مطلوب لميزة Live Translate على Pixel واقتراحات النظام. أثناء التعطيل لا يرى النظام نص المحادثات وتُمرَّر القوائم بسلاسة أكبر.</string>
     <string name="OEGeneralMapsHeader">الخرائط</string>
-    <string name="OEGeneralUseOsmMapInfo">يرسم منتقي الموقع والمواقع المباشرة باستخدام مربعات OpenStreetMap بدلًا من خرائط Google. أما معاينات المواقع داخل الرسائل فتأتي من خوادم Telegram.</string>
+    <string name="OEGeneralUseOsmMapInfo">يرسم منتقي الموقع والمواقع المباشرة باستخدام مربعات OpenStreetMap بدلًا من خرائط Google. أما معاينات المواقع داخل الرسائل فتأتي من خوادم Simgram.</string>
     <string name="OEGeneralMapProvider">مزوّد الخرائط</string>
     <string name="OEGeneralMapPreview">معاينات المواقع</string>
     <string name="OEGeneralMapDriftingFix">إصلاح انزياح الخريطة</string>
-    <string name="OECrashTitle">تعطّل exteraless</string>
+    <string name="OECrashTitle">تعطّل Simgram</string>
     <string name="OEGeneralNetworkHeader">الشبكة</string>
     <string name="OEPrivacyFalseBottom">القاع الزائف</string>
     <string name="OEPrivacyFalseBottomShowIn">إظهار في %1$s</string>
@@ -100,7 +100,7 @@
     <string name="CloudConfigIncludeApiKeysDesc">تُرفع مفاتيح API لخدمات الذكاء الاصطناعي والترجمة إلى السحابة أيضًا.</string>
     <string name="OECloudTitle">السحابة</string>
     <string name="OECloudHeroTitle">الإعدادات في السحابة</string>
-    <string name="OECloudHeroText">احتفظ بإعدادات exteraless في Telegram واستعدها على أي جهاز مسجّل الدخول إلى هذا الحساب.</string>
+    <string name="OECloudHeroText">Keep your Simgram settings in the cloud and restore them on any device signed in to this account.</string>
     <string name="OECloudStatus">الحالة</string>
     <string name="OECloudLocal">هذا الجهاز</string>
     <string name="OECloudRemote">السحابة</string>
@@ -126,7 +126,7 @@
     <string name="OEAyuDeletedHeader">المحذوفة في الدردشة</string>
     <string name="OEAyuOtherHeader">أخرى</string>
     <string name="OEAyuDangerHeader">منطقة الخطر</string>
-    <string name="OEAyuSaveReadDateInfo">يتذكر متى قُرئت رسائلك واستُمع إليها. يظهر في قائمة الرسالة عندما لا يوفر Telegram الوقت.</string>
+    <string name="OEAyuSaveReadDateInfo">يتذكر متى قُرئت رسائلك واستُمع إليها. يظهر في قائمة الرسالة عندما لا يوفر Simgram الوقت.</string>
     <string name="OEAyuPlayedTodayAt">استُمع إليها في %s</string>
     <string name="OEAyuPlayedYesterdayAt">استُمع إليها أمس في %s</string>
     <string name="OEAyuPlayedDateTimeAt">استُمع إليها %1$s في %2$s</string>
@@ -151,7 +151,7 @@
     <string name="OEAyuSaveInArchivedInfo">تُحفظ أيضًا الرسائل المحذوفة والمعدّلة من المحادثات المؤرشفة.</string>
     <string name="OEAyuDatabaseExport">تصدير قاعدة البيانات</string>
     <string name="OEAyuDatabaseImport">استيراد قاعدة البيانات</string>
-    <string name="OEAyuDatabaseImportInfo">ستُضاف الرسائل المحذوفة والمعدّلة من هذا الملف إلى الرسائل المحفوظة. ملفات التصدير من exteraless وAyuGram مدعومة. قد لا تتوفر الوسائط من تطبيق آخر.</string>
+    <string name="OEAyuDatabaseImportInfo">ستُضاف الرسائل المحذوفة والمعدّلة من هذا الملف إلى الرسائل المحفوظة. ملفات التصدير من Simgram وAyuGram مدعومة. قد لا تتوفر الوسائط من تطبيق آخر.</string>
     <string name="OEAyuDatabaseImportDone">الرسائل المضافة: %1$d</string>
     <string name="OEAyuDatabaseImportFailed">تعذّر استيراد هذا الملف</string>
     <string name="OEAyuRegexReversed">عكسي</string>
@@ -173,5 +173,5 @@
     <string name="OEUpdaterAllReleases">جميع الإصدارات على GitHub</string>
     <string name="OELiteFollowSystemSaver">اتباع موفر البطارية في النظام</string>
     <string name="OELiteFollowSystemSaverInfo">يُفعَّل توفير الطاقة مع تفعيل موفر البطارية في النظام.</string>
-    <string name="OEUnknownSettingsOption">لا يوجد مثل هذا الخيار في إعدادات exteraless.</string>
+    <string name="OEUnknownSettingsOption">لا يوجد مثل هذا الخيار في إعدادات Simgram.</string>
 </resources>

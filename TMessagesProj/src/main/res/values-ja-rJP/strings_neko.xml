@@ -105,7 +105,7 @@
     <string name="channelLabel">チャンネル</string>
     <string name="MutualContact">相互の連絡先</string>
     <string name="MutualContactDescription">この連絡先は相互の連絡先です。</string>
-    <string name="DatacenterStatusAbout">Telegram の**データセンター**の状態を確認します。</string>
+    <string name="DatacenterStatusAbout">Simgram の**データセンター**の状態を確認します。</string>
     <string name="DatacenterStatus">データセンターの状態</string>
     <string name="enhancedFileLoader">ダウンロード速度の高速化</string>
     <string name="mapDriftingFixForGoogleMaps">中国における Google マップのずれを修正</string>
@@ -151,7 +151,7 @@
     <string name="ClearRecentChats">最近のチャットをクリア</string>
     <string name="ClearRecentChatAlert">本当に最近のチャットをクリアしますか？</string>
     <string name="CloudConfig">クラウド設定</string>
-    <string name="CloudConfigDesc">N-設定を Telegram クラウドに保存。</string>
+    <string name="CloudConfigDesc">N-設定を Simgram クラウドに保存。</string>
     <string name="CloudConfigSyncDate">最終同期：%1$s、クラウド：%2$s</string>
     <string name="CloudConfigSyncDateNever">なし</string>
     <string name="CloudConfigSync">クラウドに同期</string>

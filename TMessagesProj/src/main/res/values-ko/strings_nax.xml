@@ -92,7 +92,7 @@
     <string name="SaveDeletedMessageForBot">봇 채팅에 저장</string>
     <string name="HideArchive">채팅 목록에서 \"보관된 채팅\" 제거</string>
     <string name="ConfirmAllLinks">인라인 링크 열기 전 확인</string>
-    <string name="ConfirmAllLinksDescription">봇 인라인 버튼의 t.me 링크 같은 Telegram 내부 링크를 포함합니다.</string>
+    <string name="ConfirmAllLinksDescription">봇 인라인 버튼의 t.me 링크 같은 Simgram 내부 링크를 포함합니다.</string>
     <string name="TranslatorMinimizedChannel">이 채널에서 번역기 바가 최소화되었습니다.</string>
     <string name="TranslatorMinimizedGroup">이 그룹에서 번역기 바가 최소화되었습니다.</string>
     <string name="TranslatorMinimized">이 채팅에서 번역기 바가 최소화되었습니다.</string>
