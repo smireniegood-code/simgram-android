@@ -9,7 +9,7 @@
     <string name="ClearMessageDatabase">清除訊息資料庫</string>
     <string name="ClearMessageDatabaseNotification">訊息資料庫已清除</string>
     <string name="CustomDeletedMark">自訂已刪除訊息標記</string>
-    <string name="HidePremiumSection">在設定中隱藏 Telegram Premium</string>
+    <string name="HidePremiumSection">在設定中隱藏 Simgram Premium</string>
     <string name="HideHelpSection">在設定中隱藏幫助</string>
     <string name="ProviderLLMTranslator">AI 翻譯</string>
     <string name="LlmApiUrl">API URL</string>
@@ -92,7 +92,7 @@
     <string name="SaveDeletedMessageForBot">在機器人聊天中儲存</string>
     <string name="HideArchive">從聊天清單移除「已封存對話」</string>
     <string name="ConfirmAllLinks">開啟內聯連結前確認</string>
-    <string name="ConfirmAllLinksDescription">啟用後，開啟所有內聯連結（包括 Telegram 內部連結）前，都會詢問是否確認。</string>
+    <string name="ConfirmAllLinksDescription">啟用後，開啟所有內聯連結（包括 Simgram 內部連結）前，都會詢問是否確認。</string>
     <string name="TranslatorMinimizedChannel">翻譯欄已為此頻道最小化。</string>
     <string name="TranslatorMinimizedGroup">翻譯欄已為此群組最小化。</string>
     <string name="TranslatorMinimized">翻譯欄已為此聊天最小化。</string>
@@ -294,9 +294,9 @@
     <string name="CameraInVideoMessagesAsk">詢問</string>
     <string name="CameraSettings">相機</string>
     <string name="ContactNotes">備註</string>
-    <string name="PhoneNotOnTelegramInvite">這個號碼尚未註冊 Telegram。**邀請 &gt;**</string>
+    <string name="PhoneNotOnTelegramInvite">這個號碼尚未註冊 Simgram。**邀請 &gt;**</string>
     <string name="PhoneAlreadyInContacts">此電話號碼已在您的聯絡人中。**檢視 &gt;**</string>
-    <string name="PhoneOnTelegram">此電話號碼已在 Telegram 上。</string>
+    <string name="PhoneOnTelegram">此電話號碼已在 Simgram 上。</string>
     <string name="SIMCard">SIM 卡</string>
     <string name="DeviceAccount">裝置</string>
     <string name="ApiKeyNotSet">尚未設定 API 金鑰。</string>

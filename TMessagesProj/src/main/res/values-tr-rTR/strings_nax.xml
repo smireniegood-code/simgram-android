@@ -92,7 +92,7 @@
     <string name="SaveDeletedMessageForBot">Bot Sohbetlerinde Kaydet</string>
     <string name="HideArchive">\"Arşivlenmiş Sohbetler\"i Sohbet Listesinden Kaldır</string>
     <string name="ConfirmAllLinks">Satır İçi Bağlantıları Açmadan Önce Sor</string>
-    <string name="ConfirmAllLinksDescription">Bot satır içi (inline) butonlarındaki t.me bağlantıları gibi Telegram dahili bağlantıları da dahildir.</string>
+    <string name="ConfirmAllLinksDescription">Bot satır içi (inline) butonlarındaki t.me bağlantıları gibi Simgram dahili bağlantıları da dahildir.</string>
     <string name="TranslatorMinimizedChannel">Çevirmen çubuğu bu kanal için küçültüldü.</string>
     <string name="TranslatorMinimizedGroup">Çevirmen çubuğu bu grup için küçültüldü.</string>
     <string name="TranslatorMinimized">Çevirmen çubuğu bu sohbet için küçültüldü.</string>
@@ -293,9 +293,9 @@
     <string name="CameraInVideoMessagesAsk">Sor</string>
     <string name="CameraSettings">Kamera</string>
     <string name="ContactNotes">Notlar</string>
-    <string name="PhoneNotOnTelegramInvite">Bu telefon numarası Telegram\'da değil. **Davet Et &gt;**</string>
+    <string name="PhoneNotOnTelegramInvite">Bu telefon numarası Simgram\'da değil. **Davet Et &gt;**</string>
     <string name="PhoneAlreadyInContacts">Bu telefon numarası zaten kişilerinizde kayıtlı. **Görüntüle &gt;**</string>
-    <string name="PhoneOnTelegram">Bu telefon numarası Telegram\'da.</string>
+    <string name="PhoneOnTelegram">Bu telefon numarası Simgram\'da.</string>
     <string name="SIMCard">SIM Kart</string>
     <string name="DeviceAccount">Cihaz</string>
     <string name="ApiKeyNotSet">API Anahtarı yapılandırılmadı.</string>

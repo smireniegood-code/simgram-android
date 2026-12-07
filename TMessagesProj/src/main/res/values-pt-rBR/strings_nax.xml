@@ -91,7 +91,7 @@
     <string name="SaveDeletedMessageForBot">Salvar no chat do bot</string>
     <string name="HideArchive">Remover \"Chats Arquivados\" da lista de chats</string>
     <string name="ConfirmAllLinks">Perguntar antes de abrir links inline</string>
-    <string name="ConfirmAllLinksDescription">Inclui links internos do Telegram (como t.me) em botões inline de bots.</string>
+    <string name="ConfirmAllLinksDescription">Inclui links internos do Simgram (como t.me) em botões inline de bots.</string>
     <string name="TranslatorMinimizedChannel">A barra de tradução foi minimizada para este canal.</string>
     <string name="TranslatorMinimizedGroup">A barra de tradução foi minimizada para este grupo.</string>
     <string name="TranslatorMinimized">A barra de tradução foi minimizada para este chat.</string>
@@ -293,9 +293,9 @@
     <string name="CameraInVideoMessagesAsk">Perguntar</string>
     <string name="CameraSettings">Câmera</string>
     <string name="ContactNotes">Notas</string>
-    <string name="PhoneNotOnTelegramInvite">Este número de telefone não está no Telegram. **Convidar &gt;**</string>
+    <string name="PhoneNotOnTelegramInvite">Este número de telefone não está no Simgram. **Convidar &gt;**</string>
     <string name="PhoneAlreadyInContacts">Este número de telefone já está nos seus contatos. **Ver &gt;**</string>
-    <string name="PhoneOnTelegram">Este número de telefone está no Telegram.</string>
+    <string name="PhoneOnTelegram">Este número de telefone está no Simgram.</string>
     <string name="SIMCard">Cartão SIM</string>
     <string name="DeviceAccount">Dispositivo</string>
     <string name="ApiKeyNotSet">A chave da API não está configurada.</string>

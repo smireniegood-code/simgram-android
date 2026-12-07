@@ -64,14 +64,15 @@ public class OpenExteraSettingsActivity extends BaseNekoSettingsActivity {
         otherRow = addRow("other");
         categoriesDividerRow = addRow();
 
+        // Simgram: своего канала пока нет, дизайн-кредиты exteraless убраны из UI
+        // (лицензия и копирайты остаются в исходниках).
         linksHeaderRow = addRow("linksHeader");
-        channelRow = addRow("channel");
+        channelRow = -1;
         sourceRow = addRow("source");
-        linksDividerRow = addRow();
-
-        designHeaderRow = addRow("designHeader");
-        designerRow = addRow("designer");
-        designStudioRow = addRow("designStudio");
+        designHeaderRow = -1;
+        designerRow = -1;
+        designStudioRow = -1;
+        linksDividerRow = -1;
         designDividerRow = addRow();
     }
 
@@ -191,14 +192,10 @@ public class OpenExteraSettingsActivity extends BaseNekoSettingsActivity {
         } else if (position == otherRow) {
             presentFragment(new OpenExteraOtherActivity());
         } else if (position == channelRow) {
-            getMessagesController().openByUserName("exteraless", this, 1);
+            // нет канала
         } else if (position == sourceRow) {
             org.telegram.messenger.browser.Browser.openUrl(getParentActivity(),
-                    "https://github.com/exteraless/exteraless");
-        } else if (position == designerRow) {
-            getMessagesController().openByUserName("the8055u", this, 1);
-        } else if (position == designStudioRow) {
-            getMessagesController().openByUserName("BlueprintDsgn", this, 1);
+                    "https://github.com/smireniegood-code/simgram-android");
         }
     }
 
@@ -250,16 +247,16 @@ public class OpenExteraSettingsActivity extends BaseNekoSettingsActivity {
                         cell.setTextAndIcon(getString(R.string.OpenExteraOther), R.drawable.msg_fave, false);
                     } else if (position == channelRow) {
                         cell.setTextAndValueAndIcon(getString(R.string.ProfileChannel),
-                                "@exteraless", R.drawable.msg_channel, true);
+                                "", R.drawable.msg_channel, true);
                     } else if (position == sourceRow) {
                         cell.setTextAndValueAndIcon(getString(R.string.OpenExteraSource),
                                 "GitHub", R.drawable.msg_language, false);
                     } else if (position == designerRow) {
                         cell.setTextAndValueAndIcon(getString(R.string.OpenExteraDesigner),
-                                "@the8055u", R.drawable.msg_theme, true);
+                                "", R.drawable.msg_theme, true);
                     } else if (position == designStudioRow) {
                         cell.setTextAndValueAndIcon(getString(R.string.OpenExteraDesignStudio),
-                                "@BlueprintDsgn", R.drawable.msg_groups, false);
+                                "", R.drawable.msg_groups, false);
                     }
                     // ВАЖНО: только после setTextAndIcon* — они сбрасывают imageLeft в 16dp.
                     // Метрики сняты с 12.9.0 (420 dpi): иконка 88px от края экрана, текст 219px,

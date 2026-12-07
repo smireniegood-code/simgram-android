@@ -9,7 +9,7 @@
     <string name="ClearMessageDatabase">メッセージデータベースをリセット</string>
     <string name="ClearMessageDatabaseNotification">メッセージデータベースがリセットされました</string>
     <string name="CustomDeletedMark">削除済みメッセージのマーク</string>
-    <string name="HidePremiumSection">設定で Telegram Premium を非表示</string>
+    <string name="HidePremiumSection">設定で Simgram Premium を非表示</string>
     <string name="HideHelpSection">設定でヘルプを非表示</string>
     <string name="ProviderLLMTranslator">AI 翻訳</string>
     <string name="LlmApiUrl">API URL</string>
@@ -92,7 +92,7 @@
     <string name="SaveDeletedMessageForBot">ボットチャットで保存</string>
     <string name="HideArchive">チャットリストで「収納したチャット」を非表示</string>
     <string name="ConfirmAllLinks">埋め込みリンクを開く前に確認</string>
-    <string name="ConfirmAllLinksDescription">有効にすると、Telegram 内部リンクを含むすべての埋め込みリンクを開く前に、確認を求めるようになります。</string>
+    <string name="ConfirmAllLinksDescription">有効にすると、Simgram 内部リンクを含むすべての埋め込みリンクを開く前に、確認を求めるようになります。</string>
     <string name="TranslatorMinimizedChannel">このチャンネルでは、翻訳ツールバーが最小化されました。</string>
     <string name="TranslatorMinimizedGroup">このグループでは、翻訳ツールバーが最小化されました。</string>
     <string name="TranslatorMinimized">このチャットでは、翻訳ツールバーが最小化されました。</string>
@@ -296,7 +296,7 @@
     <string name="ContactNotes">メモ</string>
     <string name="PhoneNotOnTelegramInvite">この電話番号はTelegramに登録されていません。 **招待 &gt;**</string>
     <string name="PhoneAlreadyInContacts">この電話番号は既に連絡先に登録されています。**表示 &gt;**</string>
-    <string name="PhoneOnTelegram">この電話番号は Telegram に登録されています。</string>
+    <string name="PhoneOnTelegram">この電話番号は Simgram に登録されています。</string>
     <string name="SIMCard">SIM カード</string>
     <string name="DeviceAccount">デバイス</string>
     <string name="ApiKeyNotSet">API キーが設定されていません。</string>

@@ -105,7 +105,7 @@
     <string name="channelLabel">canal</string>
     <string name="MutualContact">Contacto en común</string>
     <string name="MutualContactDescription">Este contacto es un contacto mutuo.</string>
-    <string name="DatacenterStatusAbout">Compruebe el estado de los **datacenters** de Telegram.</string>
+    <string name="DatacenterStatusAbout">Compruebe el estado de los **datacenters** de Simgram.</string>
     <string name="DatacenterStatus">Estado del datacenter</string>
     <string name="enhancedFileLoader">Aumento de velocidad de descarga</string>
     <string name="mapDriftingFixForGoogleMaps">Corregir la deriva de Google Maps en China</string>
@@ -151,7 +151,7 @@
     <string name="ClearRecentChats">Borrar chats recientes</string>
     <string name="ClearRecentChatAlert">¿Quieres borrar tus chats recientes?</string>
     <string name="CloudConfig">Ajustes de la nube</string>
-    <string name="CloudConfigDesc">Guarda tus N-ajustes en la nube de Telegram.</string>
+    <string name="CloudConfigDesc">Guarda tus N-ajustes en la nube de Simgram.</string>
     <string name="CloudConfigSyncDate">Última sincronización: %s, nube: %s</string>
     <string name="CloudConfigSyncDateNever">nunca</string>
     <string name="CloudConfigSync">Sincronizar a la nube</string>

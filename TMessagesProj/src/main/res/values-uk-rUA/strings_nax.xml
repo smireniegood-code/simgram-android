@@ -294,9 +294,9 @@
     <string name="CameraInVideoMessagesAsk">Запитувати</string>
     <string name="CameraSettings">Камера</string>
     <string name="ContactNotes">Нотатки</string>
-    <string name="PhoneNotOnTelegramInvite">Цього номера телефону немає в Telegram. **Запросити &gt;**</string>
+    <string name="PhoneNotOnTelegramInvite">Цього номера телефону немає в Simgram. **Запросити &gt;**</string>
     <string name="PhoneAlreadyInContacts">Цей номер телефону вже є у ваших контактах. **Переглянути &gt;**</string>
-    <string name="PhoneOnTelegram">Цей номер телефону є в Telegram.</string>
+    <string name="PhoneOnTelegram">Цей номер телефону є в Simgram.</string>
     <string name="SIMCard">SIM-карта</string>
     <string name="DeviceAccount">Пристрій</string>
     <string name="ApiKeyNotSet">Ключ API не налаштовано.</string>

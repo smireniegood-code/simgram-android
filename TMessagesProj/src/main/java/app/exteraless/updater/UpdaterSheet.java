@@ -242,8 +242,7 @@ public class UpdaterSheet extends BottomSheet {
             }
         };
         logo.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        logo.setBackgroundColor(AboutHeaderCell.LOGO_BACKGROUND);
-        logo.setImageResource(R.drawable.exteraless_icon);
+        logo.setImageResource(R.drawable.simgram_icon_full);
         return logo;
     }
 

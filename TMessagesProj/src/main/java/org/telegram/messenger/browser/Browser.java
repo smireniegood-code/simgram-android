@@ -389,6 +389,10 @@ public class Browser {
         if (context == null || uri == null) {
             return;
         }
+        // Simgram: our pages and name.<zone> domains open inside the app.
+        if (app.simgram.links.SimLinks.tryOpen(context, uri, inCaseLoading)) {
+            return;
+        }
         if (!keepWebAuthTokens) {
             uri = withoutWebAuthTokens(uri);
         }

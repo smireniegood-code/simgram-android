@@ -1,0 +1,322 @@
+package app.simgram.links;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.text.TextUtils;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.FileLog;
+import org.telegram.messenger.browser.Browser;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Locale;
+import java.util.Set;
+import java.util.regex.Pattern;
+
+/**
+ * Simgram links: our web pages open in the in-app browser, name.<zone> domains
+ * (.sim, .nft, ... — list of zones, not hardcoded to one) resolve to a profile/channel,
+ * otherwise open the domain page of the chain explorer in the in-app browser.
+ *
+ * Resolution: GET {BASE}/chain/api/resolve/{name} (JSON of sim_domain_resolve:
+ * target, user_id, channel_id, username), falls back to {BASE}/chain/api/domain/{name}.
+ * Zones: built-in {sim, nft} plus the JSON array from {BASE}/chain/api/zones (cached).
+ */
+public final class SimLinks {
+
+    public static final String BASE = "https://app.31-76-111-109.sslip.io";
+
+    private static final String[] DEFAULT_ZONES = {"sim", "nft"};
+    private static final String PREFS = "simgram_links";
+
+    private static volatile Set<String> zones;
+    private static volatile Pattern domainPattern;
+    private static volatile boolean zonesRequested;
+
+    private SimLinks() {
+    }
+
+    // ---------------------------------------------------------------- zones
+
+    public static Set<String> zones() {
+        Set<String> z = zones;
+        if (z == null) {
+            LinkedHashSet<String> set = new LinkedHashSet<>();
+            Collections.addAll(set, DEFAULT_ZONES);
+            try {
+                SharedPreferences p = ApplicationLoader.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+                String cached = p.getString("zones", null);
+                if (!TextUtils.isEmpty(cached)) {
+                    for (String s : cached.split(",")) {
+                        s = s.trim().toLowerCase(Locale.ROOT);
+                        if (s.matches("[a-z0-9-]{1,24}")) {
+                            set.add(s);
+                        }
+                    }
+                }
+            } catch (Throwable ignore) {
+            }
+            zones = z = Collections.unmodifiableSet(set);
+        }
+        refreshZonesOnce();
+        return z;
+    }
+
+    private static void refreshZonesOnce() {
+        if (zonesRequested) {
+            return;
+        }
+        zonesRequested = true;
+        new Thread(() -> {
+            try {
+                String body = httpGet(BASE + "/chain/api/zones");
+                if (body == null) {
+                    return;
+                }
+                JSONArray arr;
+                String t = body.trim();
+                if (t.startsWith("[")) {
+                    arr = new JSONArray(t);
+                } else {
+                    arr = new JSONObject(t).optJSONArray("zones");
+                }
+                if (arr == null) {
+                    return;
+                }
+                StringBuilder sb = new StringBuilder();
+                LinkedHashSet<String> set = new LinkedHashSet<>();
+                Collections.addAll(set, DEFAULT_ZONES);
+                for (int i = 0; i < arr.length(); i++) {
+                    String s = arr.optString(i, "").trim().toLowerCase(Locale.ROOT);
+                    if (s.startsWith(".")) {
+                        s = s.substring(1);
+                    }
+                    if (s.matches("[a-z0-9-]{1,24}")) {
+                        set.add(s);
+                        if (sb.length() > 0) sb.append(',');
+                        sb.append(s);
+                    }
+                }
+                ApplicationLoader.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                        .edit().putString("zones", sb.toString()).apply();
+                zones = Collections.unmodifiableSet(set);
+                domainPattern = null;
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
+        }, "SimZones").start();
+    }
+
+    /** Matches name.zone (with optional sub-labels and path) for linkifying plain text. */
+    public static Pattern domainPattern() {
+        Pattern p = domainPattern;
+        if (p == null) {
+            StringBuilder alt = new StringBuilder();
+            for (String z : zones()) {
+                if (alt.length() > 0) alt.append('|');
+                alt.append(Pattern.quote(z));
+            }
+            String label = "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?";
+            p = Pattern.compile("(?<![\\w@./:-])(?:" + label + "\\.)+(?:" + alt + ")(?![\\w-]|\\.[a-z0-9])(?:/[^\\s]*)?",
+                    Pattern.CASE_INSENSITIVE);
+            domainPattern = p;
+        }
+        return p;
+    }
+
+    public static boolean isSimDomain(String host) {
+        if (TextUtils.isEmpty(host)) {
+            return false;
+        }
+        host = host.toLowerCase(Locale.ROOT);
+        int dot = host.lastIndexOf('.');
+        if (dot <= 0 || dot == host.length() - 1) {
+            return false;
+        }
+        return zones().contains(host.substring(dot + 1));
+    }
+
+    public static boolean isOurHost(String host) {
+        if (TextUtils.isEmpty(host)) {
+            return false;
+        }
+        host = host.toLowerCase(Locale.ROOT);
+        return host.equals("app.31-76-111-109.sslip.io")
+                || host.endsWith(".31-76-111-109.sslip.io")
+                || host.equals("31-76-111-109.sslip.io")
+                || host.matches("simgram(-[a-z0-9]+)?\\.lapa\\.ws");
+    }
+
+    // ---------------------------------------------------------------- open
+
+    /** @return true if the link was ours and has been handled. */
+    public static boolean tryOpen(Context context, Uri uri, Browser.Progress progress) {
+        try {
+            if (context == null || uri == null) {
+                return false;
+            }
+            String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
+            String host;
+            String path;
+            if (scheme.isEmpty()) {
+                // "name.sim/whatever" without a scheme
+                String s = uri.toString();
+                int slash = s.indexOf('/');
+                host = slash < 0 ? s : s.substring(0, slash);
+                path = slash < 0 ? "" : s.substring(slash);
+            } else if (scheme.equals("http") || scheme.equals("https")) {
+                host = uri.getHost();
+                path = uri.getPath() == null ? "" : uri.getPath();
+            } else {
+                return false;
+            }
+            if (host == null) {
+                return false;
+            }
+            host = host.toLowerCase(Locale.ROOT);
+            if (isOurHost(host)) {
+                String lower = path.toLowerCase(Locale.ROOT);
+                if (lower.endsWith(".apk")) {
+                    return false; // downloads go to the system browser / download manager
+                }
+                String url = scheme.isEmpty() ? "https://" + uri : uri.toString();
+                return Browser.openInTelegramBrowser(context, url, progress);
+            }
+            if (isSimDomain(host)) {
+                if (host.startsWith("www.")) {
+                    host = host.substring(4);
+                }
+                resolveAndOpen(context, host, progress);
+                return true;
+            }
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+        return false;
+    }
+
+    private static void resolveAndOpen(Context context, String name, Browser.Progress progress) {
+        if (progress != null) {
+            try {
+                progress.init();
+            } catch (Throwable ignore) {
+            }
+        }
+        new Thread(() -> {
+            String target = null;
+            try {
+                String enc = Uri.encode(name);
+                JSONObject j = parse(httpGet(BASE + "/chain/api/resolve/" + enc));
+                if (j != null) {
+                    target = targetFromResolve(j);
+                }
+                if (target == null) {
+                    JSONObject d = parse(httpGet(BASE + "/chain/api/domain/" + enc));
+                    if (d != null) {
+                        target = targetFromDomain(d);
+                    }
+                }
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
+            final String finalTarget = target;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (progress != null) {
+                    try {
+                        progress.end();
+                    } catch (Throwable ignore) {
+                    }
+                }
+                if (finalTarget != null && Browser.openAsInternalIntent(context, finalTarget)) {
+                    return;
+                }
+                Browser.openInTelegramBrowser(context, BASE + "/chain/#/domain/" + Uri.encode(name), null);
+            });
+        }, "SimResolve").start();
+    }
+
+    /** sim_domain_resolve(): {target, user_id, channel_id, username, ...} */
+    private static String targetFromResolve(JSONObject j) {
+        String username = nonEmpty(j.optString("username", null));
+        if (username != null) {
+            return "tg://resolve?domain=" + Uri.encode(username);
+        }
+        if (!"channel".equals(j.optString("target")) && j.optLong("user_id", 0) > 0) {
+            return "tg://user?id=" + j.optLong("user_id");
+        }
+        return null;
+    }
+
+    /** explorer /chain/api/domain: {link_user_id, link_name, owner_user_id, owner_name} */
+    private static String targetFromDomain(JSONObject d) {
+        if (d.optBoolean("available", false)) {
+            return null;
+        }
+        String username = nonEmpty(d.optString("link_name", null));
+        long id = d.optLong("link_user_id", 0);
+        if (username == null && id == 0) {
+            username = nonEmpty(d.optString("owner_name", null));
+            id = d.optLong("owner_user_id", 0);
+        }
+        if (username != null) {
+            return "tg://resolve?domain=" + Uri.encode(username);
+        }
+        if (id > 0) {
+            return "tg://user?id=" + id;
+        }
+        return null;
+    }
+
+    private static String nonEmpty(String s) {
+        return s == null || s.isEmpty() || "null".equals(s) ? null : s;
+    }
+
+    private static JSONObject parse(String body) {
+        if (body == null) {
+            return null;
+        }
+        try {
+            String t = body.trim();
+            return t.startsWith("{") ? new JSONObject(t) : null;
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
+    private static String httpGet(String url) {
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new URL(url).openConnection();
+            c.setConnectTimeout(5000);
+            c.setReadTimeout(5000);
+            c.setRequestProperty("Accept", "application/json");
+            if (c.getResponseCode() != 200) {
+                return null;
+            }
+            try (InputStream in = c.getInputStream()) {
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                byte[] buf = new byte[4096];
+                int n;
+                while ((n = in.read(buf)) > 0 && out.size() < 256 * 1024) {
+                    out.write(buf, 0, n);
+                }
+                return out.toString("UTF-8");
+            }
+        } catch (Throwable e) {
+            return null;
+        } finally {
+            if (c != null) {
+                c.disconnect();
+            }
+        }
+    }
+}

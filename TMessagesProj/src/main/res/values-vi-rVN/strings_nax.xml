@@ -84,7 +84,7 @@
     <string name="SaveDeletedMessageForBot">Lưu trong trò chuyện với Bot</string>
     <string name="HideArchive">Xóa \"Lưu trữ\" khỏi Danh sách trò chuyện</string>
     <string name="ConfirmAllLinks">Hỏi trước khi mở liên kết trong văn bản</string>
-    <string name="ConfirmAllLinksDescription">Bao gồm các liên kết nội bộ của Telegram như các liên kết t.me trong các nút nội tuyến của bot.</string>
+    <string name="ConfirmAllLinksDescription">Bao gồm các liên kết nội bộ của Simgram như các liên kết t.me trong các nút nội tuyến của bot.</string>
     <string name="TranslatorMinimizedChannel">Thanh dịch thuật đã được thu nhỏ cho kênh này.</string>
     <string name="TranslatorMinimizedGroup">Thanh dịch thuật đã được thu nhỏ cho nhóm này.</string>
     <string name="TranslatorMinimized">Thanh dịch thuật đã được thu nhỏ cho cuộc trò chuyện này.</string>
@@ -282,9 +282,9 @@
     <string name="CameraInVideoMessagesAsk">Hỏi trước</string>
     <string name="CameraSettings">Camera</string>
     <string name="ContactNotes">Ghi chú</string>
-    <string name="PhoneNotOnTelegramInvite">Số điện thoại này chưa dùng Telegram. **Mời &gt;**</string>
+    <string name="PhoneNotOnTelegramInvite">Số điện thoại này chưa dùng Simgram. **Mời &gt;**</string>
     <string name="PhoneAlreadyInContacts">Số điện thoại này đã có trong danh bạ của bạn. **Xem &gt;**</string>
-    <string name="PhoneOnTelegram">Số điện thoại này đang dùng Telegram.</string>
+    <string name="PhoneOnTelegram">Số điện thoại này đang dùng Simgram.</string>
     <string name="SIMCard">Thẻ SIM</string>
     <string name="DeviceAccount">Thiết bị</string>
     <string name="ApiKeyNotSet">Khóa API chưa được cấu hình.</string>

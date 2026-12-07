@@ -105,7 +105,7 @@
     <string name="channelLabel">kanal</string>
     <string name="MutualContact">Ortak kişi</string>
     <string name="MutualContactDescription">Bu kişi ortak bir kişidir.</string>
-    <string name="DatacenterStatusAbout">Telegram\'ın **veri merkezlerinin** (datacenter) durumunu kontrol edin.</string>
+    <string name="DatacenterStatusAbout">Simgram\'ın **veri merkezlerinin** (datacenter) durumunu kontrol edin.</string>
     <string name="DatacenterStatus">Veri Merkezi Durumu</string>
     <string name="enhancedFileLoader">İndirme Hızlandırma</string>
     <string name="mapDriftingFixForGoogleMaps">Çin\'de Google Haritalar Kaymasını Düzelt</string>
@@ -151,7 +151,7 @@
     <string name="ClearRecentChats">Son sohbetleri temizle</string>
     <string name="ClearRecentChatAlert">Son sohbetlerinizi temizlemek istiyor musunuz?</string>
     <string name="CloudConfig">Bulut Ayarları</string>
-    <string name="CloudConfigDesc">N-Ayarlarınızı Telegram bulutuna kaydedin.</string>
+    <string name="CloudConfigDesc">N-Ayarlarınızı Simgram bulutuna kaydedin.</string>
     <string name="CloudConfigSyncDate">Son senkronizasyon: %s, bulut: %s</string>
     <string name="CloudConfigSyncDateNever">asla</string>
     <string name="CloudConfigSync">Bulutla senkronize et</string>
