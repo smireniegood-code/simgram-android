@@ -26,7 +26,7 @@ def buildTimestamp = System.getenv('BUILD_TIMESTAMP') ?: '0'
 def commitId = System.getenv('COMMIT_ID')
 def shortCommit = commitId?.take(7) ?: ''
 def verName = "${APP_VERSION_NAME}${shortCommit ? "-${shortCommit}" : ''}"
-def verCode = 1262  // Simgram: bump on every release (in-app updater installs over the previous build)
+def verCode = 1263  // Simgram: bump on every release (in-app updater installs over the previous build)
 
 def officialVer = APP_VERSION_NAME
 def officialCode = APP_VERSION_CODE
