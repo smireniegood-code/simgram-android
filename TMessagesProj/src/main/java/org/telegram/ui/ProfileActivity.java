@@ -736,6 +736,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private int channelInfoRow;
     private int usernameRow;
     private int idDcRow;
+    private int simCardRow = -1;
     private int restrictionReasonRow;
     private int notificationsDividerRow;
     private int notificationsRow;
@@ -11296,6 +11297,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         birthdayRow = -1;
         setUsernameRow = -1;
         idDcRow = -1;
+        simCardRow = -1;
         bioRow = -1;
         channelRow = -1;
         channelDividerRow = -1;
@@ -11597,6 +11599,19 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 if (NaConfig.INSTANCE.getIdDcType().Int() != 0) {
                     idDcRow = rowCount++;
+                }
+                // Simgram: страна номера, регистрация, недавние смены фото/имени (сервис /peercard)
+                if (user != null && !user.bot && userId != getUserConfig().getClientUserId()) {
+                    if (app.simgram.links.SimWebAuth.getCard(currentAccount, userId) != null) {
+                        simCardRow = rowCount++;
+                    } else {
+                        app.simgram.links.SimWebAuth.requestCard(currentAccount, userId, () -> {
+                            if (fragmentView != null && !isFinishing() && simCardRow < 0
+                                    && app.simgram.links.SimWebAuth.getCard(currentAccount, userId) != null) {
+                                updateListAnimated(false);
+                            }
+                        });
+                    }
                 }
                 if (userInfo != null) {
                     if (userInfo.birthday != null) {
@@ -14509,12 +14524,42 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             usernames = new ArrayList<>();
                         }
                         detailCell.setTextAndValue(text, alsoUsernamesString(username, usernames, value), infoEndRowEmpty == -1 && (isTopic || bizHoursRow != -1 || bizLocationRow != -1) && birthdayRow < 0);
+                    } else if (position == simCardRow) {
+                        org.json.JSONObject card = app.simgram.links.SimWebAuth.getCard(currentAccount, userId);
+                        android.text.SpannableStringBuilder text = new android.text.SpannableStringBuilder();
+                        if (card != null) {
+                            String country = card.isNull("phone_country") ? null : card.optString("phone_country", null);
+                            String reg = card.isNull("registration_month") ? null : card.optString("registration_month", null);
+                            int nameAt = card.optInt("name_changed_at", 0);
+                            int photoAt = card.optInt("photo_changed_at", 0);
+                            int now = getConnectionsManager().getCurrentTime();
+                            if (country != null) {
+                                text.append(getString(R.string.ContactInfoPhone)).append(": ")
+                                        .append(LocaleController.getCountryWithFlag(country, 14, R.string.ContactInfoPhoneFragment));
+                            }
+                            if (reg != null) {
+                                if (text.length() > 0) text.append("\n");
+                                text.append(getString(R.string.ContactInfoRegistration)).append(": ")
+                                        .append(org.telegram.ui.Cells.UserInfoCell.displayDate(reg));
+                            }
+                            if (photoAt > 0) {
+                                if (text.length() > 0) text.append("\n");
+                                text.append(LocaleController.formatString(R.string.ContactInfoUserUpdatedPhoto, LocaleController.formatRelativeDate(now - photoAt)));
+                            }
+                            if (nameAt > 0) {
+                                if (text.length() > 0) text.append("\n");
+                                text.append(LocaleController.formatString(R.string.ContactInfoUserUpdatedName, LocaleController.formatRelativeDate(now - nameAt)));
+                            }
+                        }
+                        detailCell.setTextAndValue(text, "Simgram", false);
                     } else if (position == idDcRow) {
                         containsIdDate = true;
                         long id = getId(true);
                         int dc = getDc();
                         boolean isUserSelf = userId == UserConfig.getInstance(currentAccount).getClientUserId();
-                        detailCell.setTextAndValue(id + "", dc != 0 ? String.format(Locale.US, "DC%d %s, %s", dc, getDCName(dc), getDCLocation(dc)) : "DC " + getString(R.string.NumberUnknown), isUserSelf);
+                        // Simgram: отображаемый ID (например «1»), настоящий id остаётся в запросах и ссылках
+                        String shownId = userId != 0 ? app.simgram.links.SimWebAuth.displayId(currentAccount, userId, id + "") : id + "";
+                        detailCell.setTextAndValue(shownId, dc != 0 ? String.format(Locale.US, "DC%d %s, %s", dc, getDCName(dc), getDCLocation(dc)) : "DC " + getString(R.string.NumberUnknown), isUserSelf);
                     } else if (position == restrictionReasonRow) {
                         ArrayList<TLRPC.RestrictionReason> reasons = new ArrayList<>();
                         if (userId != 0) {
@@ -15301,7 +15346,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 return VIEW_TYPE_HEADER;
             } else if (position == phoneRow || position == locationRow || position == numberRow || position == birthdayRow || position == restrictionReasonRow || position == idDcRow) {
                 return VIEW_TYPE_TEXT_DETAIL;
-            } else if (position == usernameRow || position == setUsernameRow) {
+            } else if (position == usernameRow || position == setUsernameRow || position == simCardRow) {
                 return VIEW_TYPE_TEXT_DETAIL_MULTILINE;
             } else if (position == noteRow) {
                 return VIEW_TYPE_TEXT_DETAIL_MULTILINE_2;
@@ -16770,6 +16815,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             put(++pointer, numberRow, sparseIntArray);
             put(++pointer, setUsernameRow, sparseIntArray);
             put(++pointer, idDcRow, sparseIntArray);
+            put(++pointer, simCardRow, sparseIntArray);
             put(++pointer, bioRow, sparseIntArray);
             put(++pointer, phoneSuggestionRow, sparseIntArray);
             put(++pointer, phoneSuggestionSectionRow, sparseIntArray);
@@ -18375,14 +18421,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         long id = getId(true);
         long idForLink = getId(false);
         int dc = getDc();
+        final String shownId = userId != 0 ? app.simgram.links.SimWebAuth.displayId(currentAccount, userId, id + "") : id + "";
         BottomBuilder builder = new BottomBuilder(getParentActivity());
         if (userId != 0) {
-            builder.addTitle(id + "", ProfileDateHelper.getUserTime(id));
+            builder.addTitle(shownId, ProfileDateHelper.getUserTime(id));
         } else {
             builder.addTitle(id + "");
         }
         builder.addItem(getString(R.string.Copy), R.drawable.msg_copy, __ -> {
-            AlertUtil.copyAndAlert(id + "", this);
+            AlertUtil.copyAndAlert(shownId, this);
             return Unit.INSTANCE;
         });
         if (userId != 0) {

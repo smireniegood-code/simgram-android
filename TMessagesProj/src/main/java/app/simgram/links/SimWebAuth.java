@@ -106,7 +106,7 @@ public final class SimWebAuth {
     private static final long[] tokenExpires = new long[16];
     private static final LongSparseArray<JSONObject>[] cards = new LongSparseArray[16];
     private static final LongSparseArray<Long>[] cardTimes = new LongSparseArray[16];
-    private static final LongSparseArray<Boolean>[] loading = new LongSparseArray[16];
+    private static final LongSparseArray<java.util.ArrayList<Runnable>>[] loading = new LongSparseArray[16];
     private static long rateLimitedUntil;
 
     private static synchronized LongSparseArray<JSONObject> cardsOf(int account) {
@@ -118,40 +118,44 @@ public final class SimWebAuth {
         return cards[account];
     }
 
-    /**
-     * Called (UI thread) after the core's peer settings for a private chat were saved.
-     * Applies the cached card at once (core answers come without these fields) and refreshes it in background.
-     */
-    public static void onPeerSettings(int account, long userId, TLRPC.PeerSettings settings) {
+    private static boolean eligible(int account, long userId) {
+        if (account < 0 || account >= 16 || userId <= 0 || userId == 777000) {
+            return false;
+        }
+        TLRPC.User user = MessagesController.getInstance(account).getUser(userId);
+        return user != null && !user.bot && !UserObject.isDeleted(user) && !UserObject.isReplyUser(user);
+    }
+
+    /** Cached /peercard answer for a user (UI thread), or null. */
+    public static JSONObject getCard(int account, long userId) {
+        if (!eligible(account, userId)) {
+            return null;
+        }
+        return cardsOf(account).get(userId);
+    }
+
+    /** Loads the card if missing/stale (>10 min); {@code onLoaded} runs on the UI thread when a fresh answer arrives. */
+    public static void requestCard(int account, long userId, Runnable onLoaded) {
         try {
-            if (account < 0 || account >= 16 || settings == null || userId <= 0) {
+            if (!eligible(account, userId)) {
                 return;
             }
-            MessagesController mc = MessagesController.getInstance(account);
-            TLRPC.User user = mc.getUser(userId);
-            if (user == null || user.bot || user.self || UserObject.isDeleted(user) || UserObject.isService(userId)
-                    || user.id == 777000 || MessagesController.isSupportUser(user)) {
-                return;
-            }
-            if (settings.registration_month != null || settings.phone_country != null) {
-                return; // the core already sent the card
-            }
-            if (!settings.add_contact && !settings.block_contact && !settings.report_spam) {
-                return; // no "add / block" bar -> Telegram shows no card either
-            }
-            LongSparseArray<JSONObject> map = cardsOf(account);
-            JSONObject cached = map.get(userId);
-            if (cached != null && apply(settings, cached)) {
-                NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.peerSettingsDidLoad, userId);
-            }
+            cardsOf(account);
             Long t = cardTimes[account].get(userId);
             if (t != null && System.currentTimeMillis() - t < 10 * 60 * 1000L) {
                 return;
             }
-            if (loading[account].get(userId) != null || System.currentTimeMillis() < rateLimitedUntil) {
+            java.util.ArrayList<Runnable> waiting = loading[account].get(userId);
+            if (waiting != null) {
+                if (onLoaded != null) waiting.add(onLoaded);
                 return;
             }
-            loading[account].put(userId, true);
+            if (System.currentTimeMillis() < rateLimitedUntil) {
+                return;
+            }
+            waiting = new java.util.ArrayList<>();
+            if (onLoaded != null) waiting.add(onLoaded);
+            loading[account].put(userId, waiting);
             ensureToken(account, false, token -> {
                 if (token == null) {
                     loading[account].remove(userId);
@@ -159,6 +163,27 @@ public final class SimWebAuth {
                 }
                 new Thread(() -> fetchCard(account, userId, token, true), "SimPeerCard").start();
             });
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+    }
+
+    /**
+     * Called (UI thread) when the core's peer settings for a private chat arrive. The core sends them
+     * without the card fields, so the cached card is re-applied and refreshed in background.
+     * Shown in every private chat with a person (contacts and support accounts too — owner's decision).
+     */
+    public static void onPeerSettings(int account, long userId, TLRPC.PeerSettings settings) {
+        try {
+            if (settings == null || !eligible(account, userId)
+                    || userId == org.telegram.messenger.UserConfig.getInstance(account).getClientUserId()) {
+                return;
+            }
+            JSONObject cached = cardsOf(account).get(userId);
+            if (cached != null) {
+                apply(settings, cached);
+            }
+            requestCard(account, userId, null);
         } catch (Throwable e) {
             FileLog.e(e);
         }
@@ -188,23 +213,37 @@ public final class SimWebAuth {
             }
         }
         final JSONObject card = j;
+        final boolean definitive = code[0] == 200 || code[0] == 403 || code[0] == 404;
         AndroidUtilities.runOnUIThread(() -> {
+            java.util.ArrayList<Runnable> waiting = loading[account].get(userId);
             loading[account].remove(userId);
-            cardTimes[account].put(userId, System.currentTimeMillis());
-            if (card == null || card.optBoolean("is_contact") || card.optBoolean("bar_hidden")) {
-                cardsOf(account).remove(userId);
+            if (definitive) {
+                cardTimes[account].put(userId, System.currentTimeMillis());
+            }
+            if (card == null) {
+                if (definitive) cardsOf(account).remove(userId);
                 return;
             }
             cardsOf(account).put(userId, card);
+            String did = card.isNull("display_id") ? null : card.optString("display_id", null);
+            synchronized (displayIds) {
+                if (did != null) displayIds.put(userId, did); else displayIds.remove(userId);
+            }
             boolean changed = false;
             for (TLRPC.PeerSettings s : MessagesController.getInstance(account).simgramPeerSettingsObjects(userId)) {
-                if (s.registration_month == null && s.phone_country == null
-                        && (s.add_contact || s.block_contact || s.report_spam)) {
-                    changed = apply(s, card) || changed;
-                }
+                changed = apply(s, card) || changed;
             }
             if (changed) {
                 NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.peerSettingsDidLoad, userId);
+            }
+            if (waiting != null) {
+                for (Runnable r : waiting) {
+                    try {
+                        r.run();
+                    } catch (Throwable e) {
+                        FileLog.e(e);
+                    }
+                }
             }
         });
     }
@@ -227,6 +266,56 @@ public final class SimWebAuth {
         if (nameAt != 0) s.flags |= 1 << 17;
         if (photoAt != 0) s.flags |= 1 << 18;
         return true;
+    }
+
+    // ------------------------------------------------------------ display ids
+
+    private static final LongSparseArray<String> displayIds = new LongSparseArray<>();
+    private static volatile long displayIdsTime;
+    private static volatile boolean displayIdsLoading;
+
+    /** Display-only ID (e.g. "1") for a user, else {@code fallback}. Real ids stay everywhere else. */
+    public static String displayId(int account, long userId, String fallback) {
+        if (account >= 0 && account < 16 && !displayIdsLoading
+                && System.currentTimeMillis() - displayIdsTime > 60 * 60 * 1000L) {
+            displayIdsLoading = true;
+            displayIdsTime = System.currentTimeMillis();
+            AndroidUtilities.runOnUIThread(() -> ensureToken(account, false, token -> {
+                if (token == null) {
+                    displayIdsLoading = false;
+                    displayIdsTime = System.currentTimeMillis() - 55 * 60 * 1000L; // retry in ~5 min
+                    return;
+                }
+                new Thread(() -> {
+                    try {
+                        int[] code = new int[1];
+                        String body = http("GET", PEERCARD + "/api/display_ids", null, token, code);
+                        if (code[0] == 200 && body != null) {
+                            JSONObject j = new JSONObject(body);
+                            synchronized (displayIds) {
+                                displayIds.clear();
+                                java.util.Iterator<String> it = j.keys();
+                                while (it.hasNext()) {
+                                    String k = it.next();
+                                    try {
+                                        displayIds.put(Long.parseLong(k), j.getString(k));
+                                    } catch (Throwable ignore) {
+                                    }
+                                }
+                            }
+                        }
+                    } catch (Throwable e) {
+                        FileLog.e(e);
+                    } finally {
+                        displayIdsLoading = false;
+                    }
+                }, "SimDisplayIds").start();
+            }));
+        }
+        synchronized (displayIds) {
+            String v = displayIds.get(userId);
+            return v != null ? v : fallback;
+        }
     }
 
     private interface TokenCallback {
