@@ -1063,7 +1063,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                 presentSettingFragment(new TONIntroActivity());
                 break;
             case 25:
-                presentSettingFragment(new WalletActivity());
+                presentSettingFragment(new app.simgram.ui.SimWalletFragment());
                 break;
             case 15:
                 presentSettingFragment(new PremiumPreviewFragment(PremiumPreviewFragment.FEATURES_BUSINESS, "settings"));

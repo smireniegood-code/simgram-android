@@ -49,6 +49,20 @@ public final class SimLinks {
     private SimLinks() {
     }
 
+    /** Opens a gift card inside the app by pretty name ("PlushPepe-2") or real slug ("gc-..."). */
+    public static void openGiftSlug(Context context, String prettyOrSlug) {
+        if (TextUtils.isEmpty(prettyOrSlug)) {
+            return;
+        }
+        String slug = prettyOrSlug.replaceAll("^/+|/+$", "");
+        if (slug.startsWith("gc-")) {
+            if (Browser.openAsInternalIntent(context, "https://t.me/nft/" + slug)) {
+                return;
+            }
+        }
+        openPrettyGift(context, slug, BASE + "/nft/" + Uri.encode(slug), null);
+    }
+
     /** Opens the web wallet in the in-app browser, logged in via a signed @SimWalletBot web view URL. */
     public static void openWallet(Context context, int account) {
         SimWebAuth.requestSignedUrl(account, WALLET_URL, url -> {

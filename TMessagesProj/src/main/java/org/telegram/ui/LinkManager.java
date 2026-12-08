@@ -1516,7 +1516,7 @@ public class LinkManager {
         }
 
         if (TextUtils.isEmpty(recipient)) {
-            presentFragment(new WalletActivity());
+            presentFragment(new app.simgram.ui.SimWalletFragment());
         } else if (recipient.startsWith("@") || recipient.matches("[a-zA-Z0-9_]{1,32}")) {
             final String username = recipient.startsWith("@") ? recipient.substring(1) : recipient;
             if (TextUtils.isEmpty(username)) return true;

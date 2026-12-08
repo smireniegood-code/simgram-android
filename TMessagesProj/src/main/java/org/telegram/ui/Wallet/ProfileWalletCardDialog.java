@@ -259,7 +259,8 @@ public class ProfileWalletCardDialog extends Dialog {
         sendPill.setOnClickListener(v -> {
             if (dismissing) return;
             if (isSelf) {
-                afterDismiss = () -> fragment.presentFragment(new WalletActivity());
+                // Simgram: у ядра нет wallet.* — показываем наш собственный экран кошелька.
+                afterDismiss = () -> fragment.presentFragment(new app.simgram.ui.SimWalletFragment());
             } else if (showHowItWorks) {
                 afterDismiss = () -> WalletActivity.openWalletHowItWorksAlert(fragment.getContext(), fragment.getResourceProvider());
             } else {
