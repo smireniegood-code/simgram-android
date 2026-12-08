@@ -14018,7 +14018,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 presentFragment(new ChatActivity(args));
             });
             if (getMessagesController().config.walletAvailable.get()) {
-                io.add(R.drawable.ic_gram, getString(R.string.WalletTitle), () -> presentFragment(new WalletActivity()));
+                io.add(R.drawable.ic_gram, getString(R.string.WalletTitle), () -> presentFragment(new app.simgram.ui.SimWalletFragment()));
             }
             }
             if (hideBottomNavigationBar && NaConfig.INSTANCE.getShowAddToBookmark().Bool()) {

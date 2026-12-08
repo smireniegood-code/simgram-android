@@ -330,7 +330,7 @@ public final class MainMenuHelper {
                     return null;
                 }
                 return new MenuItemInfo(R.drawable.ic_gram, LocaleController.getString(R.string.WalletTitle),
-                        () -> fragment.presentFragment(new WalletActivity()), null);
+                        () -> fragment.presentFragment(new app.simgram.ui.SimWalletFragment()), null);
             case EXTERALESS_SETTINGS:
                 return new MenuItemInfo(R.drawable.exteraless_icon_tile, LocaleController.getString(R.string.OpenExteraPreferences),
                         () -> fragment.presentFragment(new OpenExteraSettingsActivity()), null);
