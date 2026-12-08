@@ -66,9 +66,10 @@ public class OpenExteraSettingsActivity extends BaseNekoSettingsActivity {
 
         // Simgram: своего канала пока нет, дизайн-кредиты exteraless убраны из UI
         // (лицензия и копирайты остаются в исходниках).
-        linksHeaderRow = addRow("linksHeader");
+        // Simgram: свою ссылку на исходники не показываем — в клиенте её быть не должно.
+        linksHeaderRow = -1;
         channelRow = -1;
-        sourceRow = addRow("source");
+        sourceRow = -1;
         designHeaderRow = -1;
         designerRow = -1;
         designStudioRow = -1;
