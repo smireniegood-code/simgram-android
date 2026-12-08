@@ -17806,36 +17806,52 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-    /** Подпись подарочного статуса: «Название #номер». Номер берём из slug, если ядро его не прислало. */
+    /** Подпись подарочного статуса: «Название #номер». */
     private static CharSequence giftLabel(TLRPC.TL_emojiStatusCollectible status) {
         final String title = status.title == null ? "" : status.title.trim();
         if (title.indexOf('#') >= 0) {
             return title;
         }
-        final int num = numberFromSlug(status.slug);
-        if (num <= 0) {
+        final String serial = serialFromSlug(status.slug);
+        if (TextUtils.isEmpty(serial)) {
             return title;
         }
-        return title + " #" + LocaleController.formatNumber(num, ',');
+        return title + " #" + serial;
     }
 
-    private static int numberFromSlug(String slug) {
+    /**
+     * Serial shown after the gift name. The server puts a custom display serial into the slug
+     * as "-sx<hex>-<num>"; a gift without one ends with its plain number. Custom wins, because
+     * the owner chose that string on purpose.
+     */
+    private static String serialFromSlug(String slug) {
         if (TextUtils.isEmpty(slug)) {
-            return 0;
+            return null;
         }
-        int end = slug.length();
+        final java.util.regex.Matcher custom =
+                java.util.regex.Pattern.compile("-sx([0-9a-fA-F]+)-\\d+$").matcher(slug);
+        if (custom.find()) {
+            try {
+                final byte[] raw = new byte[custom.group(1).length() / 2];
+                for (int i = 0; i < raw.length; i++) {
+                    raw[i] = (byte) Integer.parseInt(custom.group(1).substring(i * 2, i * 2 + 2), 16);
+                }
+                final String text = new String(raw, java.nio.charset.StandardCharsets.UTF_8).trim();
+                if (!TextUtils.isEmpty(text)) {
+                    return text;
+                }
+            } catch (Exception ignore) {
+            }
+        }
+        final int end = slug.length();
         int start = end;
         while (start > 0 && Character.isDigit(slug.charAt(start - 1))) {
             start--;
         }
         if (start == end || start == 0 || slug.charAt(start - 1) != '-') {
-            return 0;
+            return null;
         }
-        try {
-            return Integer.parseInt(slug.substring(start, end));
-        } catch (NumberFormatException e) {
-            return 0;
-        }
+        return slug.substring(start, end);
     }
 
     public void updateCollectibleHint() {
