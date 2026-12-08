@@ -6126,7 +6126,25 @@ public class MessagesController extends BaseController implements NotificationCe
         if (spamChanged) {
             getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
         }
+        if (dialogId > 0) {
+            // Simgram: ядро пока не присылает страну/регистрацию — дописываем из сервиса /peercard
+            app.simgram.links.SimWebAuth.onPeerSettings(currentAccount, dialogId, settings);
+        }
         getNotificationCenter().postNotificationName(NotificationCenter.peerSettingsDidLoad, dialogId);
+    }
+
+    /** Simgram: all cached PeerSettings objects of a user (userFull and getPeerSettings answers). */
+    public java.util.List<TLRPC.PeerSettings> simgramPeerSettingsObjects(long dialogId) {
+        java.util.ArrayList<TLRPC.PeerSettings> list = new java.util.ArrayList<>(2);
+        TLRPC.UserFull userFull = getUserFull(dialogId);
+        if (userFull != null && userFull.settings != null) {
+            list.add(userFull.settings);
+        }
+        TLRPC.PeerSettings cached = userPeerSettings.get(dialogId);
+        if (cached != null && !list.contains(cached)) {
+            list.add(cached);
+        }
+        return list;
     }
 
     private void clearPeerInfoSettings(long dialogId) {

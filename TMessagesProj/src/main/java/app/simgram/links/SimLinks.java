@@ -37,7 +37,7 @@ public final class SimLinks {
     public static final String WALLET_URL = BASE + "/wallet/";
 
     /** Gift link slug: Name-N or Name-sx<hex>-N (custom display serial). */
-    private static final Pattern GIFT_SLUG = Pattern.compile("[A-Za-z][A-Za-z0-9]*(?:-sx[0-9a-fA-F]+)?-\\d{1,9}");
+    private static final Pattern GIFT_SLUG = Pattern.compile("gc-[0-9a-f]+(?:-sx[0-9a-f]+)?-\\d{1,9}|[A-Za-z][A-Za-z0-9]*(?:-sx[0-9a-fA-F]+)?-\\d{1,9}");
 
     private static final String[] DEFAULT_ZONES = {"sim", "nft", "gram"};
     private static final String PREFS = "simgram_links";
@@ -47,6 +47,48 @@ public final class SimLinks {
     private static volatile boolean zonesRequested;
 
     private SimLinks() {
+    }
+
+    /** Opens the web wallet in the in-app browser, logged in via a signed @SimWalletBot web view URL. */
+    public static void openWallet(Context context, int account) {
+        SimWebAuth.requestSignedUrl(account, WALLET_URL, url -> {
+            String target = WALLET_URL;
+            if (url != null && url.startsWith(BASE + "/wallet")) {
+                target = url;
+            }
+            Browser.openInTelegramBrowser(context, target, null);
+        });
+    }
+
+    // ---------------------------------------------------------------- Gram rate
+
+    private static volatile long gramRubKop = -1;
+    private static volatile long gramRubKopTime;
+
+    /**
+     * Gram -> RUB rate in kopecks from {BASE}/wallet/api/rate (cached 10 min). Returns the cached value
+     * (0 if unknown yet) and, when it has to fetch, calls {@code onUpdate} on the UI thread afterwards.
+     */
+    public static long gramRubKop(Runnable onUpdate) {
+        long now = System.currentTimeMillis();
+        if (now - gramRubKopTime > 10 * 60 * 1000L) {
+            gramRubKopTime = now;
+            new Thread(() -> {
+                try {
+                    JSONObject j = parse(httpGet(BASE + "/wallet/api/rate"));
+                    long v = j != null ? j.optLong("gram_rub_kop", 0) : 0;
+                    if (v > 0 && v != gramRubKop) {
+                        gramRubKop = v;
+                        if (onUpdate != null) {
+                            AndroidUtilities.runOnUIThread(onUpdate);
+                        }
+                    }
+                } catch (Throwable e) {
+                    FileLog.e(e);
+                }
+            }, "SimRate").start();
+        }
+        return Math.max(0, gramRubKop);
     }
 
     // ---------------------------------------------------------------- zones
@@ -199,9 +241,16 @@ public final class SimLinks {
                 }
                 if (slug != null) {
                     while (slug.endsWith("/")) slug = slug.substring(0, slug.length() - 1);
-                    if (!slug.startsWith("gc-") && GIFT_SLUG.matcher(slug).matches()
-                            && Browser.openAsInternalIntent(context, "https://t.me/nft/" + slug, progress)) {
-                        return true;
+                    if (GIFT_SLUG.matcher(slug).matches()) {
+                        if (slug.startsWith("gc-")) {
+                            if (Browser.openAsInternalIntent(context, "https://t.me/nft/" + slug, progress)) {
+                                return true;
+                            }
+                        } else {
+                            // pretty link Name-N: ядро знает только настоящий slug (gc-...), спрашиваем кошелёк
+                            openPrettyGift(context, slug, scheme.isEmpty() ? "https://" + uri : uri.toString(), progress);
+                            return true;
+                        }
                     }
                 }
                 String lower = path.toLowerCase(Locale.ROOT);
@@ -222,6 +271,39 @@ public final class SimLinks {
             FileLog.e(e);
         }
         return false;
+    }
+
+    private static void openPrettyGift(Context context, String pretty, String webUrl, Browser.Progress progress) {
+        if (progress != null) {
+            try {
+                progress.init();
+            } catch (Throwable ignore) {
+            }
+        }
+        new Thread(() -> {
+            String real = null;
+            try {
+                JSONObject j = parse(httpGet(BASE + "/wallet/api/gift?slug=" + Uri.encode(pretty)));
+                if (j != null) {
+                    real = nonEmpty(j.optString("slug", null));
+                }
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
+            final String finalReal = real;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (progress != null) {
+                    try {
+                        progress.end();
+                    } catch (Throwable ignore) {
+                    }
+                }
+                if (finalReal != null && Browser.openAsInternalIntent(context, "https://t.me/nft/" + finalReal)) {
+                    return;
+                }
+                Browser.openInTelegramBrowser(context, webUrl, null);
+            });
+        }, "SimGift").start();
     }
 
     private static void resolveAndOpen(Context context, String name, Browser.Progress progress) {

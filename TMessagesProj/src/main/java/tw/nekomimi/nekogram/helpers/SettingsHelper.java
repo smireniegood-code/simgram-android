@@ -336,9 +336,6 @@ public class SettingsHelper {
                 case "exteraless_ai":
                     fragment = neko_fragment = new AiSettingsActivity();
                     break;
-                case "exteraless_cloud":
-                    fragment = neko_fragment = new OpenExteraCloudActivity();
-                    break;
                 case "exteraless_glyph":
                     fragment = neko_fragment = new OpenExteraGlyphActivity();
                     break;

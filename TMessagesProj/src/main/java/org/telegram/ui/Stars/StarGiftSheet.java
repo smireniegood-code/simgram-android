@@ -7320,6 +7320,14 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         transfer.tonDays = days;
         transfer.onSelected = dialogId -> {
             if (dialogId == GiftRecipientSheet.OPTION_FRAGMENT || dialogId == GiftRecipientSheet.OPTION_MY_WALLET) {
+                // Simgram: вывода в TON/Fragment нет — подарок и так записан в цепочке Simgram Chain.
+                // Открываем страницу подарка в нашем веб-кошельке (обозреватель, история владельцев).
+                if (!TextUtils.isEmpty(gift.slug)) {
+                    sheet[0].dismiss();
+                    Browser.openInTelegramBrowser(getContext(),
+                            app.simgram.links.SimLinks.WALLET_URL + "#gift=" + android.net.Uri.encode(gift.slug), null);
+                    return;
+                }
                 if (now < can_export_at) {
                     new AlertDialog.Builder(getContext(), resourcesProvider)
                         .setTitle(getString(R.string.Gift2ExportTONUnlocksAlertTitle))

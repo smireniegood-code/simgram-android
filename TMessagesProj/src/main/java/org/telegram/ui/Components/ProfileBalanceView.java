@@ -46,8 +46,21 @@ public class ProfileBalanceView extends ProfileMusicView {
         setBalance(0);
     }
 
+    private long lastNanograms;
+
     public void setBalance(long nanograms) {
-        final String formatted = balanceFormat.format(new BigDecimal(GramWallet.formatGramsBalance(nanograms, false)));
+        lastNanograms = nanograms;
+        // Simgram: баланс — внутренняя монета Gram (TonBalance ядра), с примерной суммой в рублях.
+        String formatted = balanceFormat.format(new BigDecimal(GramWallet.formatGramsBalance(nanograms, false))) + " Gram";
+        final long kop = app.simgram.links.SimLinks.gramRubKop(() -> {
+            if (lastNanograms == nanograms) {
+                setBalance(nanograms);
+            }
+        });
+        if (kop > 0 && nanograms > 0) {
+            final double rub = nanograms / 1e9 * kop / 100.0;
+            formatted += " ≈ " + new DecimalFormat(rub >= 100 ? "#,##0" : "#,##0.##", new DecimalFormatSymbols(Locale.US)).format(rub).replace(',', ' ') + " ₽";
+        }
         amount = new Text(formatted, 11, AndroidUtilities.bold());
         setContentDescription(getString(R.string.StarsBalance) + ": " + formatted);
         invalidate();

@@ -3956,8 +3956,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 // Simgram: встроенный TON-кошелёк ходит в wallet.* — у нас их нет, баланс не грузится.
                 // Открываем наш веб-кошелёк внутри приложения.
                 if (getParentActivity() != null) {
-                    org.telegram.messenger.browser.Browser.openInTelegramBrowser(getParentActivity(),
-                            app.simgram.links.SimLinks.WALLET_URL, null);
+                    app.simgram.links.SimLinks.openWallet(getParentActivity(), currentAccount);
                 }
             });
             musicView.setColor(peerColor);
