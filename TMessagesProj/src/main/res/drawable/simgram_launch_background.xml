@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simgram: preview window before the app draws (Android < 12): logo on the logo's own dark background. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/simgram_launch_bg" />
+    <item android:drawable="@mipmap/ic_launcher_foreground" android:gravity="center"
+        android:width="180dp" android:height="180dp" />
+</layer-list>

@@ -496,6 +496,10 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         }
         Theme.createCommonChatResources();
         Theme.createDialogsResources(this);
+        // Simgram: короткая анимация логотипа при холодном запуске (поверх уже создающегося UI)
+        if (savedInstanceState == null && getIntent() != null && Intent.ACTION_MAIN.equals(getIntent().getAction())) {
+            app.simgram.ui.SimSplashView.show(this);
+        }
         if (SharedConfig.passcodeHash.length() != 0 && SharedConfig.appLocked) {
             SharedConfig.lastPauseTime = (int) (SystemClock.elapsedRealtime() / 1000);
         }
