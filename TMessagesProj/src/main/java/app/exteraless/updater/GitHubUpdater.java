@@ -50,7 +50,8 @@ public final class GitHubUpdater {
     private static final String UPDATES = "https://app.31-76-111-109.sslip.io/android/updates";
     public static final String RELEASES_URL = UPDATES + "/";
     private static final String API = UPDATES;
-    private static final long AUTO_INTERVAL = TimeUnit.HOURS.toMillis(6);
+    private static final long AUTO_INTERVAL = TimeUnit.HOURS.toMillis(1);
+    private static volatile boolean checkedThisLaunch;
     private static final String PREFS = "exteraless_updater";
     private static final String KEY_LAST_CHECK = "last_check";
     private static final String KEY_SKIPPED = "skipped_tag";
@@ -113,10 +114,12 @@ public final class GitHubUpdater {
             if (channel == UpdateHelper.UPDATE_OFF) {
                 return;
             }
-            if (Math.abs(System.currentTimeMillis() - lastCheck()) < AUTO_INTERVAL) {
+            // Simgram: проверяем при каждом запуске приложения, дальше — не чаще раза в час.
+            if (checkedThisLaunch && Math.abs(System.currentTimeMillis() - lastCheck()) < AUTO_INTERVAL) {
                 return;
             }
         }
+        checkedThisLaunch = true;
         if (checking) {
             return;
         }

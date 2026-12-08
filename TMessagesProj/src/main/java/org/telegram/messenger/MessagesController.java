@@ -6073,6 +6073,10 @@ public class MessagesController extends BaseController implements NotificationCe
         if (settings == null) {
             return;
         }
+        if (dialogId > 0) {
+            // Simgram: ядро пока не присылает страну/регистрацию — дописываем из сервиса /peercard
+            app.simgram.links.SimWebAuth.onPeerSettings(currentAccount, dialogId, settings);
+        }
         final SharedPreferences.Editor editor = notificationsPreferences.edit();
         if (settings.business_bot_id != 0) {
             editor.putLong("dialog_botid" + dialogId, settings.business_bot_id);
@@ -6126,11 +6130,17 @@ public class MessagesController extends BaseController implements NotificationCe
         if (spamChanged) {
             getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
         }
-        if (dialogId > 0) {
-            // Simgram: ядро пока не присылает страну/регистрацию — дописываем из сервиса /peercard
-            app.simgram.links.SimWebAuth.onPeerSettings(currentAccount, dialogId, settings);
-        }
         getNotificationCenter().postNotificationName(NotificationCenter.peerSettingsDidLoad, dialogId);
+    }
+
+    /** Simgram: PeerSettings object to hold the /peercard fields when the core hasn't sent any yet. */
+    public TLRPC.PeerSettings simgramEnsurePeerSettings(long dialogId) {
+        TLRPC.PeerSettings s = getPeerSettings(dialogId);
+        if (s == null) {
+            s = new TLRPC.TL_peerSettings();
+            userPeerSettings.put(dialogId, s);
+        }
+        return s;
     }
 
     /** Simgram: all cached PeerSettings objects of a user (userFull and getPeerSettings answers). */
