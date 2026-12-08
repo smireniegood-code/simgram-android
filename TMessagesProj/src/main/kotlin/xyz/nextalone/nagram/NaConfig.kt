@@ -1707,6 +1707,7 @@ object NaConfig {
             if (ApplicationLoader.applicationContext == null) {
                 return
             }
+            app.exteraless.config.LegacyDefaults.simgramFixDoubleTap(getPreferences())
             for (i in configs.indices) {
                 val o = configs[i]
                 try {

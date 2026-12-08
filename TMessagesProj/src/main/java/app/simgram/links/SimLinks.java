@@ -34,6 +34,10 @@ import java.util.regex.Pattern;
 public final class SimLinks {
 
     public static final String BASE = "https://app.31-76-111-109.sslip.io";
+    public static final String WALLET_URL = BASE + "/wallet/";
+
+    /** Gift link slug: Name-N or Name-sx<hex>-N (custom display serial). */
+    private static final Pattern GIFT_SLUG = Pattern.compile("[A-Za-z][A-Za-z0-9]*(?:-sx[0-9a-fA-F]+)?-\\d{1,9}");
 
     private static final String[] DEFAULT_ZONES = {"sim", "nft", "gram"};
     private static final String PREFS = "simgram_links";
@@ -186,6 +190,20 @@ public final class SimLinks {
             }
             host = host.toLowerCase(Locale.ROOT);
             if (isOurHost(host)) {
+                // gift links: /nft/Name-N (our host) and /Name-N (simgram.lapa.ws) -> gift like t.me/nft/Name-N
+                String slug = null;
+                if (path.startsWith("/nft/")) {
+                    slug = path.substring(5);
+                } else if (host.endsWith("lapa.ws")) {
+                    slug = path.length() > 1 ? path.substring(1) : null;
+                }
+                if (slug != null) {
+                    while (slug.endsWith("/")) slug = slug.substring(0, slug.length() - 1);
+                    if (!slug.startsWith("gc-") && GIFT_SLUG.matcher(slug).matches()
+                            && Browser.openAsInternalIntent(context, "https://t.me/nft/" + slug, progress)) {
+                        return true;
+                    }
+                }
                 String lower = path.toLowerCase(Locale.ROOT);
                 if (lower.endsWith(".apk")) {
                     return false; // downloads go to the system browser / download manager

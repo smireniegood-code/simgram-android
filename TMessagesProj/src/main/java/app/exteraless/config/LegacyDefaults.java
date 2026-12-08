@@ -31,7 +31,8 @@ public abstract class LegacyDefaults {
             "DoubleTapActionOut",
     };
 
-    private static final int[] INT_VALUES = {3, 8};
+    // Simgram: двойной тап = быстрая реакция (у exteraless было 3 = перевод, 8 = правка).
+    private static final int[] INT_VALUES = {1, 1};
 
     private static final int[] INT_GENERATIONS = {1, 1};
 
@@ -39,6 +40,7 @@ public abstract class LegacyDefaults {
         if (preferences == null) {
             return;
         }
+        simgramFixDoubleTap(preferences);
         int pinned = preferences.getInt(GENERATION, preferences.getBoolean(MARKER, false) ? 1 : 0);
         if (pinned >= CURRENT_GENERATION) {
             return;
@@ -59,6 +61,24 @@ public abstract class LegacyDefaults {
             }
         }
         editor.apply();
+    }
+
+    /** Simgram: прежние сборки при обновлении ставили двойному тапу «перевод»/«правку»,
+     *  из-за чего быстрая реакция не ставилась. Один раз возвращаем реакцию. */
+    public static void simgramFixDoubleTap(SharedPreferences preferences) {
+        if (preferences == null || preferences.getBoolean("simgram_dt_reactions", false)) {
+            return;
+        }
+
+        SharedPreferences.Editor fix = preferences.edit();
+        if (preferences.getInt("DoubleTapAction", 1) == 3) {
+            fix.putInt("DoubleTapAction", 1);
+        }
+        if (preferences.getInt("DoubleTapActionOut", 1) == 8) {
+            fix.putInt("DoubleTapActionOut", 1);
+        }
+        fix.putBoolean("simgram_dt_reactions", true);
+        fix.apply();
     }
 
     public static void keepPinned(SharedPreferences.Editor editor) {
