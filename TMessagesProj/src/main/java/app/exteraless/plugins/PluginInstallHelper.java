@@ -211,6 +211,17 @@ public final class PluginInstallHelper {
     public static void confirmAndInstall(Activity activity,
                                          com.exteragram.messenger.plugins.ui.components
                                                  .InstallPluginBottomSheet.PluginInstallParams params) {
+        final File checkFile = params.toFile();
+        if (checkFile == null) {
+            return;
+        }
+        PluginSafetyCheck.checkBeforeInstall(activity, checkFile,
+                () -> confirmAndInstallChecked(activity, params));
+    }
+
+    private static void confirmAndInstallChecked(Activity activity,
+                                         com.exteragram.messenger.plugins.ui.components
+                                                 .InstallPluginBottomSheet.PluginInstallParams params) {
         final File file = params.toFile();
         if (file == null) {
             return;
@@ -225,7 +236,7 @@ public final class PluginInstallHelper {
                     .setPositiveButton(LocaleController.getString(R.string.PluginsEngineEnableAndInstall),
                             (dialog, which) -> {
                                 controller.setEngineEnabled(true);
-                                confirmAndInstall(activity, params);
+                                confirmAndInstallChecked(activity, params);
                             })
                     .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
                     .show();
