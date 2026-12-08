@@ -758,6 +758,7 @@ public class PluginsController extends com.exteragram.messenger.plugins.PluginsC
                 loadPluginInternal(p);
             }
         }
+        PluginSafetyCheck.recheckInstalled(this);
     }
 
     private static List<Plugin> loadOrder(List<Plugin> snapshot) {
