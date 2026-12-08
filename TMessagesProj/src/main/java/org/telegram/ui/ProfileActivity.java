@@ -17786,7 +17786,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             avatarContainer2.addView(collectibleHint, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 24));
             collectibleHint.setTextSize(9.33f);
             collectibleHint.setTextTypeface(AndroidUtilities.bold());
-            collectibleHint.setText(status.title);
+            collectibleHint.setText(giftLabel(status));
             collectibleHint.setDuration(-1);
             collectibleHint.setInnerPadding(4.66f + 1, 2.66f, 4.66f + 1, 2.66f);
             collectibleHint.setArrowSize(4, 2.66f);
@@ -17802,7 +17802,39 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 collectibleHint.setAlpha(0.0f);
             }
             updateCollectibleHint();
-            AndroidUtilities.runOnUIThread(collectibleHint::hide, 6 * 1000);
+            // Simgram: подпись с номером подарка остаётся на профиле, а не гаснет через 6 секунд.
+        }
+    }
+
+    /** Подпись подарочного статуса: «Название #номер». Номер берём из slug, если ядро его не прислало. */
+    private static CharSequence giftLabel(TLRPC.TL_emojiStatusCollectible status) {
+        final String title = status.title == null ? "" : status.title.trim();
+        if (title.indexOf('#') >= 0) {
+            return title;
+        }
+        final int num = numberFromSlug(status.slug);
+        if (num <= 0) {
+            return title;
+        }
+        return title + " #" + LocaleController.formatNumber(num, ',');
+    }
+
+    private static int numberFromSlug(String slug) {
+        if (TextUtils.isEmpty(slug)) {
+            return 0;
+        }
+        int end = slug.length();
+        int start = end;
+        while (start > 0 && Character.isDigit(slug.charAt(start - 1))) {
+            start--;
+        }
+        if (start == end || start == 0 || slug.charAt(start - 1) != '-') {
+            return 0;
+        }
+        try {
+            return Integer.parseInt(slug.substring(start, end));
+        } catch (NumberFormatException e) {
+            return 0;
         }
     }
 
