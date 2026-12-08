@@ -436,6 +436,58 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         }
     }
 
+    /** Simgram: DocumentAttributeVideo (длительность, размер) из файла; null, если прочитать не удалось. */
+    public static TLRPC.TL_documentAttributeVideo simgramVideoAttribute(String path) {
+        if (path == null) {
+            return null;
+        }
+        android.media.MediaMetadataRetriever retriever = new android.media.MediaMetadataRetriever();
+        try {
+            retriever.setDataSource(path);
+            TLRPC.TL_documentAttributeVideo video = new TLRPC.TL_documentAttributeVideo();
+            String w = retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH);
+            String h = retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT);
+            String d = retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION);
+            String r = retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION);
+            video.w = w != null ? Integer.parseInt(w) : 512;
+            video.h = h != null ? Integer.parseInt(h) : 512;
+            if (r != null && (Integer.parseInt(r) == 90 || Integer.parseInt(r) == 270)) {
+                int t = video.w;
+                video.w = video.h;
+                video.h = t;
+            }
+            video.duration = d != null ? Long.parseLong(d) / 1000.0 : 3.0;
+            if (video.duration <= 0) {
+                video.duration = 3.0;
+            }
+            return video;
+        } catch (Throwable e) {
+            FileLog.e(e);
+            TLRPC.TL_documentAttributeVideo video = new TLRPC.TL_documentAttributeVideo();
+            video.w = 512;
+            video.h = 512;
+            video.duration = 3.0;
+            return video;
+        } finally {
+            try {
+                retriever.release();
+            } catch (Throwable ignore) {
+            }
+        }
+    }
+
+    private static void simgramAddVideoAttribute(TLRPC.Document document, String path) {
+        for (int i = 0; i < document.attributes.size(); i++) {
+            if (document.attributes.get(i) instanceof TLRPC.TL_documentAttributeVideo) {
+                return;
+            }
+        }
+        TLRPC.TL_documentAttributeVideo video = simgramVideoAttribute(path);
+        if (video != null) {
+            document.attributes.add(video);
+        }
+    }
+
     public static class ImportingSticker {
         public String path;
         public String emoji;
@@ -451,6 +503,12 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             req.media = new TLRPC.TL_inputMediaUploadedDocument();
             req.media.file = inputFile;
             req.media.mime_type = mimeType;
+            if (mimeType != null && (mimeType.startsWith("video/webm") || mimeType.startsWith("video/mp4"))) {
+                TLRPC.TL_documentAttributeVideo video = simgramVideoAttribute(path);
+                if (video != null) {
+                    req.media.attributes.add(video);
+                }
+            }
 
             ConnectionsManager.getInstance(account).sendRequest(req, new RequestDelegate() {
                 @Override
@@ -9773,6 +9831,9 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                     case "flac":
                         document.mime_type = "audio/flac";
                         break;
+                    case "webm":
+                        document.mime_type = "video/webm";
+                        break;
                     default:
                         String mimeType = myMime.getMimeTypeFromExtension(extL);
                         if (mimeType != null) {
@@ -9801,6 +9862,11 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                 } catch (Exception e) {
                     FileLog.e(e);
                 }
+            }
+            // Simgram: сервер требует метаданные видео у WebM (видеостикеры, @Stickers):
+            // без DocumentAttributeVideo он отвечает «WebM/MP4 must include video metadata».
+            if ("video/webm".equals(document.mime_type)) {
+                simgramAddVideoAttribute(document, f.getAbsolutePath());
             }
             if (cover != null) {
                 TLRPC.PhotoSize thumb = ImageLoader.scaleAndSaveImage(cover, 132, 132, 55, isEncrypted);

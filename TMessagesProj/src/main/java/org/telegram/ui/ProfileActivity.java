@@ -3949,9 +3949,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 musicView.setGlassFactory(buttonsGlass.actionsFactory);
             }
             balanceView.setOnClickListener(v -> {
-                if (userInfo != null && userInfo.wallet_card != null && getParentActivity() != null) {
-                    showDialog(new ProfileWalletCardDialog(this, balanceView,
-                            getMessagesController().getUser(userId), userInfo.wallet_card));
+                // Simgram: встроенный TON-кошелёк ходит в wallet.* — у нас их нет, баланс не грузится.
+                // Открываем наш веб-кошелёк внутри приложения.
+                if (getParentActivity() != null) {
+                    org.telegram.messenger.browser.Browser.openInTelegramBrowser(getParentActivity(),
+                            app.simgram.links.SimLinks.WALLET_URL, null);
                 }
             });
             musicView.setColor(peerColor);
