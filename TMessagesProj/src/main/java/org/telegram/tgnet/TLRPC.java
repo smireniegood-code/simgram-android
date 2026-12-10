@@ -77,6 +77,8 @@ public class TLRPC {
     public static final int MESSAGE_FLAG_EDITED             = 0x00008000;
 
     public static final int LAYER = 236;
+    // Simgram: ядро сервера понимает слой не выше 233 — в invokeWithLayer шлём его (разбор ответов 233 сохранён)
+    public static final int SIMGRAM_SERVER_LAYER = 233;
 
     public static abstract class EmailVerifyPurpose extends TLObject {
 
@@ -4901,10 +4903,10 @@ public class TLRPC {
         public static updates_Difference TLdeserialize(InputSerializedData stream, int constructor, boolean exception) {
             updates_Difference result = null;
             switch (constructor) {
-                case 0xb78fca40:
+                case 0xf49ca0:
                     result = new TL_updates_difference();
                     break;
-                case 0x07c52f53:
+                case 0xa8fb1981:
                     result = new TL_updates_differenceSlice();
                     break;
                 case 0x4afe8f6d:
@@ -4919,13 +4921,9 @@ public class TLRPC {
     }
 
     public static class TL_updates_difference extends updates_Difference {
-        public static final int constructor = 0xb78fca40;
+        public static final int constructor = 0xf49ca0; // Simgram: формат слоя 233 (сервер не выше 233)
 
         public void readParams(InputSerializedData stream, boolean exception) {
-            flags = stream.readInt32(exception);
-            if (hasFlag(flags, FLAG_0)) {
-                topics = Vector.deserialize(stream, ForumTopic::TLdeserialize, exception);
-            }
             new_messages = Vector.deserialize(stream, Message::TLdeserialize, exception);
             new_encrypted_messages = Vector.deserialize(stream, EncryptedMessage::TLdeserialize, exception);
             other_updates = Vector.deserialize(stream, Update::TLdeserialize, exception);
@@ -4936,11 +4934,6 @@ public class TLRPC {
 
         public void serializeToStream(OutputSerializedData stream) {
             stream.writeInt32(constructor);
-            flags = setFlag(flags, FLAG_0, topics != null);
-            stream.writeInt32(flags);
-            if (hasFlag(flags, FLAG_0)) {
-                Vector.serialize(stream, topics);
-            }
             Vector.serialize(stream, new_messages);
             Vector.serialize(stream, new_encrypted_messages);
             Vector.serialize(stream, other_updates);
@@ -4951,13 +4944,9 @@ public class TLRPC {
     }
 
     public static class TL_updates_differenceSlice extends updates_Difference {
-        public static final int constructor = 0x07c52f53;
+        public static final int constructor = 0xa8fb1981; // Simgram: формат слоя 233 (сервер не выше 233)
 
         public void readParams(InputSerializedData stream, boolean exception) {
-            flags = stream.readInt32(exception);
-            if (hasFlag(flags, FLAG_0)) {
-                topics = Vector.deserialize(stream, ForumTopic::TLdeserialize, exception);
-            }
             new_messages = Vector.deserialize(stream, Message::TLdeserialize, exception);
             new_encrypted_messages = Vector.deserialize(stream, EncryptedMessage::TLdeserialize, exception);
             other_updates = Vector.deserialize(stream, Update::TLdeserialize, exception);
@@ -4968,11 +4957,6 @@ public class TLRPC {
 
         public void serializeToStream(OutputSerializedData stream) {
             stream.writeInt32(constructor);
-            flags = setFlag(flags, FLAG_0, topics != null);
-            stream.writeInt32(flags);
-            if (hasFlag(flags, FLAG_0)) {
-                Vector.serialize(stream, topics);
-            }
             Vector.serialize(stream, new_messages);
             Vector.serialize(stream, new_encrypted_messages);
             Vector.serialize(stream, other_updates);
@@ -35578,10 +35562,10 @@ public class TLRPC {
                 case 0x3e11affb:
                     result = new TL_updates_channelDifferenceEmpty();
                     break;
-                case 0xd29de13d:
+                case 0x2064674e:
                     result = new TL_updates_channelDifference();
                     break;
-                case 0x15b37781:
+                case 0xa4bcc6fe:
                     result = new TL_updates_channelDifferenceTooLong();
                     break;
             }
@@ -35613,7 +35597,7 @@ public class TLRPC {
     }
 
     public static class TL_updates_channelDifference extends updates_ChannelDifference {
-        public static final int constructor = 0xd29de13d;
+        public static final int constructor = 0x2064674e; // Simgram: формат слоя 233 (сервер не выше 233)
 
         public void readParams(InputSerializedData stream, boolean exception) {
             flags = stream.readInt32(exception);
@@ -35621,9 +35605,6 @@ public class TLRPC {
             pts = stream.readInt32(exception);
             if (hasFlag(flags, FLAG_1)) {
                 timeout = stream.readInt32(exception);
-            }
-            if (hasFlag(flags, FLAG_2)) {
-                topics = Vector.deserialize(stream, ForumTopic::TLdeserialize, exception);
             }
             new_messages = Vector.deserialize(stream, Message::TLdeserialize, exception);
             other_updates = Vector.deserialize(stream, Update::TLdeserialize, exception);
@@ -35634,14 +35615,10 @@ public class TLRPC {
         public void serializeToStream(OutputSerializedData stream) {
             stream.writeInt32(constructor);
             flags = setFlag(flags, FLAG_0, isFinal);
-            flags = setFlag(flags, FLAG_2, topics != null);
             stream.writeInt32(flags);
             stream.writeInt32(pts);
             if (hasFlag(flags, FLAG_1)) {
                 stream.writeInt32(timeout);
-            }
-            if (hasFlag(flags, FLAG_2)) {
-                Vector.serialize(stream, topics);
             }
             Vector.serialize(stream, new_messages);
             Vector.serialize(stream, other_updates);
@@ -35651,16 +35628,13 @@ public class TLRPC {
     }
 
     public static class TL_updates_channelDifferenceTooLong extends updates_ChannelDifference {
-        public static final int constructor = 0x15b37781;
+        public static final int constructor = 0xa4bcc6fe; // Simgram: формат слоя 233 (сервер не выше 233)
 
         public void readParams(InputSerializedData stream, boolean exception) {
             flags = stream.readInt32(exception);
             isFinal = hasFlag(flags, FLAG_0);
             if (hasFlag(flags, FLAG_1)) {
                 timeout = stream.readInt32(exception);
-            }
-            if (hasFlag(flags, FLAG_2)) {
-                topics = Vector.deserialize(stream, ForumTopic::TLdeserialize, exception);
             }
             dialog = Dialog.TLdeserialize(stream, stream.readInt32(exception), exception);
             messages = Vector.deserialize(stream, Message::TLdeserialize, exception);
@@ -35671,13 +35645,9 @@ public class TLRPC {
         public void serializeToStream(OutputSerializedData stream) {
             stream.writeInt32(constructor);
             flags = setFlag(flags, FLAG_0, isFinal);
-            flags = setFlag(flags, FLAG_2, topics != null);
             stream.writeInt32(flags);
             if (hasFlag(flags, FLAG_1)) {
                 stream.writeInt32(timeout);
-            }
-            if (hasFlag(flags, FLAG_2)) {
-                Vector.serialize(stream, topics);
             }
             dialog.serializeToStream(stream);
             Vector.serialize(stream, messages);
@@ -51976,7 +51946,7 @@ public class TLRPC {
     }
 
     public static class TL_messages_peerDialogs extends TLObject {
-        public static final int constructor = 0xa749f3e5;
+        public static final int constructor = 0x3371c354; // Simgram: формат слоя 233 (сервер не выше 233)
 
         public int flags;
         public ArrayList<ForumTopic> topics;
@@ -51992,10 +51962,6 @@ public class TLRPC {
         }
 
         public void readParams(InputSerializedData stream, boolean exception) {
-            flags = stream.readInt32(exception);
-            if (hasFlag(flags, FLAG_0)) {
-                topics = Vector.deserialize(stream, ForumTopic::TLdeserialize, exception);
-            }
             dialogs = Vector.deserialize(stream, Dialog::TLdeserialize, exception);
             messages = Vector.deserialize(stream, Message::TLdeserialize, exception);
             chats = Vector.deserialize(stream, Chat::TLdeserialize, exception);
@@ -52005,11 +51971,6 @@ public class TLRPC {
 
         public void serializeToStream(OutputSerializedData stream) {
             stream.writeInt32(constructor);
-            flags = setFlag(flags, FLAG_0, topics != null);
-            stream.writeInt32(flags);
-            if (hasFlag(flags, FLAG_0)) {
-                Vector.serialize(stream, topics);
-            }
             Vector.serialize(stream, dialogs);
             Vector.serialize(stream, messages);
             Vector.serialize(stream, chats);
@@ -52054,10 +52015,10 @@ public class TLRPC {
         public static messages_Dialogs TLdeserialize(InputSerializedData stream, int constructor, boolean exception) {
             messages_Dialogs result = null;
             switch (constructor) {
-                case 0x2dfdd993:
+                case 0x15ba6c40:
                     result = new TL_messages_dialogs();
                     break;
-                case 0xd1747044:
+                case 0x71e094f3:
                     result = new TL_messages_dialogsSlice();
                     break;
                 case 0xf0e3e596:
@@ -52069,13 +52030,9 @@ public class TLRPC {
     }
 
     public static class TL_messages_dialogs extends messages_Dialogs {
-        public static final int constructor = 0x2dfdd993;
+        public static final int constructor = 0x15ba6c40; // Simgram: формат слоя 233 (сервер не выше 233)
 
         public void readParams(InputSerializedData stream, boolean exception) {
-            flags = stream.readInt32(exception);
-            if (hasFlag(flags, FLAG_0)) {
-                topics = Vector.deserialize(stream, ForumTopic::TLdeserialize, exception);
-            }
             dialogs = Vector.deserialize(stream, Dialog::TLdeserialize, exception);
             messages = Vector.deserialize(stream, Message::TLdeserialize, exception);
             chats = Vector.deserialize(stream, Chat::TLdeserialize, exception);
@@ -52084,11 +52041,6 @@ public class TLRPC {
 
         public void serializeToStream(OutputSerializedData stream) {
             stream.writeInt32(constructor);
-            flags = setFlag(flags, FLAG_0, topics != null);
-            stream.writeInt32(flags);
-            if (hasFlag(flags, FLAG_0)) {
-                Vector.serialize(stream, topics);
-            }
             Vector.serialize(stream, dialogs);
             Vector.serialize(stream, messages);
             Vector.serialize(stream, chats);
@@ -52097,14 +52049,10 @@ public class TLRPC {
     }
 
     public static class TL_messages_dialogsSlice extends messages_Dialogs {
-        public static final int constructor = 0xd1747044;
+        public static final int constructor = 0x71e094f3; // Simgram: формат слоя 233 (сервер не выше 233)
 
         public void readParams(InputSerializedData stream, boolean exception) {
-            flags = stream.readInt32(exception);
             count = stream.readInt32(exception);
-            if (hasFlag(flags, FLAG_0)) {
-                topics = Vector.deserialize(stream, ForumTopic::TLdeserialize, exception);
-            }
             dialogs = Vector.deserialize(stream, Dialog::TLdeserialize, exception);
             messages = Vector.deserialize(stream, Message::TLdeserialize, exception);
             chats = Vector.deserialize(stream, Chat::TLdeserialize, exception);
@@ -52113,12 +52061,7 @@ public class TLRPC {
 
         public void serializeToStream(OutputSerializedData stream) {
             stream.writeInt32(constructor);
-            flags = setFlag(flags, FLAG_0, topics != null);
-            stream.writeInt32(flags);
             stream.writeInt32(count);
-            if (hasFlag(flags, FLAG_0)) {
-                Vector.serialize(stream, topics);
-            }
             Vector.serialize(stream, dialogs);
             Vector.serialize(stream, messages);
             Vector.serialize(stream, chats);
@@ -58342,7 +58285,7 @@ public class TLRPC {
     }
 
     public static class TL_channels_joinChannel extends TLMethod<ChatInviteJoinResult> {
-        public static final int constructor = 0x416cb50c;
+        public static final int constructor = 0x7f6a1e22; // Simgram: формат слоя 233 (сервер не выше 233)
 
         public int flags;
         public boolean for_news;
@@ -58354,8 +58297,6 @@ public class TLRPC {
 
         public void serializeToStream(OutputSerializedData stream) {
             stream.writeInt32(constructor);
-            flags = setFlag(flags, FLAG_0, for_news);
-            stream.writeInt32(flags);
             channel.serializeToStream(stream);
         }
     }
@@ -65073,7 +65014,7 @@ public class TLRPC {
     }
 
     public static class TL_messages_forumTopics extends TLObject {
-        public static final int constructor = 0xa9ce6e95;
+        public static final int constructor = 0x367617d3; // Simgram: формат слоя 233 (сервер не выше 233)
 
         public int flags;
         public boolean order_by_create_date;
@@ -65093,9 +65034,6 @@ public class TLRPC {
         public void readParams(InputSerializedData stream, boolean exception) {
             flags = stream.readInt32(exception);
             order_by_create_date = hasFlag(flags, FLAG_0);
-            if (hasFlag(flags, FLAG_1)) {
-                top_icons = Vector.deserializeLong(stream, exception);
-            }
             count = stream.readInt32(exception);
             topics = Vector.deserialize(stream, TL_forumTopic::TLdeserialize, exception);
             messages = Vector.deserialize(stream, Message::TLdeserialize, exception);
@@ -65107,11 +65045,7 @@ public class TLRPC {
         public void serializeToStream(OutputSerializedData stream) {
             stream.writeInt32(constructor);
             flags = setFlag(flags, FLAG_0, order_by_create_date);
-            flags = setFlag(flags, FLAG_1, top_icons != null);
             stream.writeInt32(flags);
-            if (hasFlag(flags, FLAG_1)) {
-                Vector.serializeLong(stream, top_icons);
-            }
             stream.writeInt32(count);
             Vector.serialize(stream, topics);
             Vector.serialize(stream, messages);
@@ -72298,7 +72232,7 @@ public class TLRPC {
     }
 
     public static class TL_inputMessageReadMetric extends TLObject {
-        public static final int constructor = 0xea8fc40d;
+        public static final int constructor = 0x402b4495; // Simgram: формат слоя 233 (сервер не выше 233)
 
         public int msg_id;
         public long view_id;
@@ -72327,22 +72261,6 @@ public class TLRPC {
             stream.writeInt32(active_time_in_view_ms);
             stream.writeInt32(height_to_viewport_ratio_permille);
             stream.writeInt32(seen_range_ratio_permille);
-            stream.writeInt32(flags);
-            if (hasFlag(flags, FLAG_0)) {
-                stream.writeInt64(recommendation_id);
-            }
-            if (hasFlag(flags, FLAG_1)) {
-                stream.writeInt32(recommendation_rank);
-            }
-            if (hasFlag(flags, FLAG_2)) {
-                stream.writeString(recommendation_role);
-            }
-            if (hasFlag(flags, FLAG_3)) {
-                stream.writeString(surface);
-            }
-            if (hasFlag(flags, FLAG_4)) {
-                stream.writeInt32(event_time);
-            }
         }
 
         @Override
@@ -72353,22 +72271,6 @@ public class TLRPC {
             active_time_in_view_ms = stream.readInt32(exception);
             height_to_viewport_ratio_permille = stream.readInt32(exception);
             seen_range_ratio_permille = stream.readInt32(exception);
-            flags = stream.readInt32(exception);
-            if (hasFlag(flags, FLAG_0)) {
-                recommendation_id = stream.readInt64(exception);
-            }
-            if (hasFlag(flags, FLAG_1)) {
-                recommendation_rank = stream.readInt32(exception);
-            }
-            if (hasFlag(flags, FLAG_2)) {
-                recommendation_role = stream.readString(exception);
-            }
-            if (hasFlag(flags, FLAG_3)) {
-                surface = stream.readString(exception);
-            }
-            if (hasFlag(flags, FLAG_4)) {
-                event_time = stream.readInt32(exception);
-            }
         }
     }
 

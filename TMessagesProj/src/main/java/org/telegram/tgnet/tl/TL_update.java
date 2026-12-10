@@ -2326,7 +2326,7 @@ public class TL_update {
     }
 
     public static class TL_updateChannelTooLong extends TLRPC.Update {
-        public static final int constructor = 0x0f4e4e5a;
+        public static final int constructor = 0x108d941f; // Simgram: формат слоя 233 (сервер не выше 233)
 
         public int flags;
         public long channel_id;
@@ -2340,10 +2340,6 @@ public class TL_update {
             if (hasFlag(flags, FLAG_0)) {
                 pts = stream.readInt32(exception);
             }
-            if (hasFlag(flags, FLAG_1)) {
-                last_msg_id = stream.readInt32(exception);
-                last_msg_date = stream.readInt32(exception);
-            }
         }
 
         public void serializeToStream(OutputSerializedData stream) {
@@ -2352,10 +2348,6 @@ public class TL_update {
             stream.writeInt64(channel_id);
             if (hasFlag(flags, FLAG_0)) {
                 stream.writeInt32(pts);
-            }
-            if (hasFlag(flags, FLAG_1)) {
-                stream.writeInt32(last_msg_id);
-                stream.writeInt32(last_msg_date);
             }
         }
     }

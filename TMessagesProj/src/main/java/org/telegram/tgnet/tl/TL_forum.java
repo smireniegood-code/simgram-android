@@ -15,7 +15,7 @@ public class TL_forum {
     }
 
     public static class TL_messages_getForumTopics extends TLMethod<TLRPC.TL_messages_forumTopics> {
-        public static final int constructor = 0xc68c219a;
+        public static final int constructor = 0x3ba47bff; // Simgram: формат слоя 233 (сервер не выше 233)
 
         public TLRPC.InputPeer peer;
         public String q;
@@ -35,19 +35,11 @@ public class TL_forum {
 
             int flags = 0;
             flags = setFlag(flags, FLAG_0, q != null);
-            flags = setFlag(flags, FLAG_1, icon_emoji_id != null);
-            flags = setFlag(flags, FLAG_2, closed != null);
             stream.writeInt32(flags);
 
             peer.serializeToStream(stream);
             if (hasFlag(flags, FLAG_0)) {
                 stream.writeString(q);
-            }
-            if (hasFlag(flags, FLAG_1)) {
-                stream.writeInt64(icon_emoji_id);
-            }
-            if (hasFlag(flags, FLAG_2)) {
-                stream.writeBool(closed);
             }
             stream.writeInt32(offset_date);
             stream.writeInt32(offset_id);
