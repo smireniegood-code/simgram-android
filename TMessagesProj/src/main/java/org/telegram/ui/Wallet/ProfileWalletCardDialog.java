@@ -218,7 +218,7 @@ public class ProfileWalletCardDialog extends Dialog {
                 WalletActivity.openWalletQRAlert(getContext(), fragment.getCurrentAccount(), fragment.getResourceProvider());
             } else if (!TextUtils.isEmpty(profileCard.address)) {
                 WalletActivity.openWalletQRAlert(getContext(), fragment.getCurrentAccount(), profileCard.address, false, !showSendMoney ? null : () -> {
-                    afterDismiss = () -> fragment.presentFragment(new WalletSendEnterAmount(fragment.getCurrentAccount(), profileCard.address));
+                    afterDismiss = () -> app.simgram.ui.SimWalletFragment.openSend(fragment, user);
                     dismiss();
                 }, fragment.getResourceProvider());
             }
@@ -265,7 +265,7 @@ public class ProfileWalletCardDialog extends Dialog {
                 afterDismiss = () -> WalletActivity.openWalletHowItWorksAlert(fragment.getContext(), fragment.getResourceProvider());
             } else {
                 if (!showSendMoney || TextUtils.isEmpty(profileCard.address)) return;
-                afterDismiss = () -> fragment.presentFragment(new WalletSendEnterAmount(fragment.getCurrentAccount(), profileCard.address));
+                afterDismiss = () -> app.simgram.ui.SimWalletFragment.openSend(fragment, user);
             }
             dismiss();
         });

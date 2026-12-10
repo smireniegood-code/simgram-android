@@ -5299,12 +5299,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         if (messageObject != null) {
             if (messageObject.messageOwner == null) return false;
             if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                return ((TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action).can_craft_at > 0;
+                return ((TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action).can_craft_at > 0 || gift.craft_chance_permille > 0;
             } else {
                 return false;
             }
         } else if (savedStarGift != null && savedStarGift.gift instanceof TL_stars.TL_starGiftUnique) {
-            return savedStarGift.can_craft_at > 0;
+            // Simgram: the server may not send saved gift can_craft_at; a gift with a craft chance is craftable, the server decides
+            return savedStarGift.can_craft_at > 0 || gift.craft_chance_permille > 0;
         } else {
             return false;
         }
@@ -5328,7 +5329,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             return false;
         }
         final int now = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
-        return can_craft_at > 0 && now >= can_craft_at;
+        if (can_craft_at <= 0) return gift.craft_chance_permille > 0;
+        return now >= can_craft_at;
     }
 
     private boolean nextButtonCrafting;

@@ -37318,15 +37318,12 @@ public class ChatActivity extends BaseFragment implements
                 if (!(selectedObject.messageOwner.action instanceof TLRPC.TL_messageActionGramTransfer)) return;
                 final TLRPC.TL_messageActionGramTransfer action = (TLRPC.TL_messageActionGramTransfer) selectedObject.messageOwner.action;
                 if (MessagesController.isSupportUser(currentUser)) {
-                    if (!TextUtils.isEmpty(action.peer_address)) {
-                        presentFragment(new WalletSendEnterAmount(action.peer_address));
-                    }
                     break;
                 }
                 final long dialogId = selectedObject.getDialogId();
                 final TLRPC.User user = getMessagesController().getUser(dialogId);
                 if (user != null) {
-                    presentFragment(new WalletSendEnterAmount(user).setAllowOpenChat());
+                    app.simgram.ui.SimWalletFragment.openSend(this, user);
                 }
                 break;
             }

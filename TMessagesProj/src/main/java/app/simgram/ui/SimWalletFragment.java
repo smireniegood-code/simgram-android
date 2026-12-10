@@ -9,6 +9,7 @@ import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -20,7 +21,10 @@ import org.json.JSONObject;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.R;
+import org.telegram.messenger.UserObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBar;
+import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
@@ -62,6 +66,23 @@ public class SimWalletFragment extends BaseFragment {
     private TextView refreshButton;
 
     private int tab = 0;
+    private String pendingTo;
+    private String lastError;
+
+    /** Simgram: send Gram from the ledger wallet (the stock on-chain "Send Money" screen needs core wallet.* which doesn't exist). */
+    public static void openSend(BaseFragment from, TLRPC.User user) {
+        String to = null;
+        if (user != null) {
+            to = !TextUtils.isEmpty(UserObject.getPublicUsername(user)) ? "@" + UserObject.getPublicUsername(user) : String.valueOf(user.id);
+        }
+        openSend(from, to);
+    }
+
+    public static void openSend(BaseFragment from, String to) {
+        SimWalletFragment f = new SimWalletFragment();
+        f.pendingTo = to == null ? "" : to;
+        from.presentFragment(f);
+    }
     private boolean loading;
     private boolean loaded;
 
@@ -146,6 +167,17 @@ public class SimWalletFragment extends BaseFragment {
         ThemeBind.textColor(idView, Theme.key_windowBackgroundWhiteGrayText4, resourceProvider);
         card.addView(idView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
 
+        TextView sendButton = new TextView(context);
+        sendButton.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
+        sendButton.setTypeface(AndroidUtilities.bold());
+        sendButton.setGravity(Gravity.CENTER);
+        sendButton.setText("Отправить Gram");
+        sendButton.setTextColor(0xFFFFFFFF);
+        sendButton.setPadding(dp(12), dp(11), dp(12), dp(11));
+        sendButton.setBackground(Theme.createRoundRectDrawable(dp(12), Theme.getColor(Theme.key_featuredStickers_addButton, resourceProvider)));
+        sendButton.setOnClickListener(v -> showSendDialog(""));
+        card.addView(sendButton, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 12, 0, 0, 0));
+
         // --- вкладки
         tabRow = new LinearLayout(context);
         tabRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -178,6 +210,11 @@ public class SimWalletFragment extends BaseFragment {
 
         selectTab(0);
         reload(!loaded);
+        if (pendingTo != null) {
+            final String to = pendingTo;
+            pendingTo = null;
+            AndroidUtilities.runOnUIThread(() -> showSendDialog(to), 300);
+        }
         return fragmentView;
     }
 
@@ -498,6 +535,104 @@ public class SimWalletFragment extends BaseFragment {
 
     // ------------------------------------------------------------------ http
 
+    private void showSendDialog(String prefillTo) {
+        if (getParentActivity() == null) return;
+        final Context ctx = getParentActivity();
+        LinearLayout box = new LinearLayout(ctx);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(24), dp(8), dp(24), 0);
+        final EditText toEdit = new EditText(ctx);
+        toEdit.setHint("Кому: @username, ID или домен");
+        toEdit.setSingleLine(true);
+        toEdit.setText(prefillTo);
+        box.addView(toEdit, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+        final EditText amountEdit = new EditText(ctx);
+        amountEdit.setHint("Сумма в Gram, например 0.5");
+        amountEdit.setSingleLine(true);
+        amountEdit.setInputType(android.text.InputType.TYPE_CLASS_NUMBER | android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        box.addView(amountEdit, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+        AlertDialog.Builder b = new AlertDialog.Builder(ctx);
+        b.setTitle("Отправить Gram");
+        b.setView(box);
+        b.setPositiveButton("Далее", (d, w) -> prepareSend(toEdit.getText().toString().trim(), amountEdit.getText().toString().trim().replace(',', '.')));
+        b.setNegativeButton("Отмена", null);
+        showDialog(b.create());
+    }
+
+    private void showMessage(String title, String text) {
+        if (getParentActivity() == null) return;
+        AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
+        b.setTitle(title);
+        b.setMessage(text);
+        b.setPositiveButton("OK", null);
+        showDialog(b.create());
+    }
+
+    private void prepareSend(String to, String amount) {
+        new Thread(() -> {
+            String tok = ensureToken();
+            String res = null;
+            lastError = null;
+            if (tok != null) {
+                try {
+                    res = post("transfer/prepare", new JSONObject().put("to", to).put("amount", amount).toString(), tok);
+                } catch (Throwable e) {
+                    FileLog.e(e);
+                }
+            }
+            final String fRes = res;
+            final String err = tok == null ? "Не удалось войти в кошелёк" : lastError;
+            AndroidUtilities.runOnUIThread(() -> {
+                try {
+                    if (fRes == null) {
+                        showMessage("Не отправлено", err != null ? err : "Ошибка");
+                        return;
+                    }
+                    JSONObject j = new JSONObject(fRes);
+                    JSONObject t = j.getJSONObject("to");
+                    String who = t.optString("name", "") + (TextUtils.isEmpty(t.optString("username", "")) ? "" : " (@" + t.optString("username") + ")");
+                    double amt = j.optLong("amount_nano") / 1e9;
+                    double after = j.optLong("after_nano") / 1e9;
+                    final String confirm = j.getString("confirm");
+                    AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
+                    b.setTitle("Подтвердите перевод");
+                    b.setMessage("Отправить " + formatGram(amt) + " Gram — " + who + "?\nОстанется: " + formatGram(after) + " Gram");
+                    b.setPositiveButton("Отправить", (d, w) -> confirmSend(confirm));
+                    b.setNegativeButton("Отмена", null);
+                    showDialog(b.create());
+                } catch (Throwable e) {
+                    FileLog.e(e);
+                    showMessage("Не отправлено", "Ошибка ответа сервера");
+                }
+            });
+        }, "SimWalletPrepare").start();
+    }
+
+    private void confirmSend(String confirm) {
+        new Thread(() -> {
+            String tok = ensureToken();
+            String res = null;
+            lastError = null;
+            if (tok != null) {
+                try {
+                    res = post("transfer/confirm", new JSONObject().put("confirm", confirm).toString(), tok);
+                } catch (Throwable e) {
+                    FileLog.e(e);
+                }
+            }
+            final String fRes = res;
+            final String err = lastError;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (fRes == null) {
+                    showMessage("Не отправлено", err != null ? err : "Ошибка");
+                } else {
+                    showMessage("Готово", "Перевод выполнен");
+                    reload(true);
+                }
+            });
+        }, "SimWalletConfirm").start();
+    }
+
     private String ensureToken() {
         if (token != null && tokenExpires * 1000L - System.currentTimeMillis() > 5 * 60 * 1000L) {
             return token;
@@ -605,6 +740,10 @@ public class SimWalletFragment extends BaseFragment {
                 }
                 if (code >= 400) {
                     FileLog.d("SimWallet " + url + " -> " + code + " " + out);
+                    try {
+                        lastError = new JSONObject(out.toString("UTF-8")).optString("error", null);
+                    } catch (Throwable ignore) {
+                    }
                     return null;
                 }
                 return out.toString("UTF-8");
