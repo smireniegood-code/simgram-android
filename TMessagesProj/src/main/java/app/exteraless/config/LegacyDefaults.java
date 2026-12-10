@@ -66,7 +66,22 @@ public abstract class LegacyDefaults {
     /** Simgram: прежние сборки при обновлении ставили двойному тапу «перевод»/«правку»,
      *  из-за чего быстрая реакция не ставилась. Один раз возвращаем реакцию. */
     public static void simgramFixDoubleTap(SharedPreferences preferences) {
-        if (preferences == null || preferences.getBoolean("simgram_dt_reactions", false)) {
+        if (preferences == null) {
+            return;
+        }
+        // 13.3.2: первая правка ловила только «перевод»(3)/«правку»(8), а у входящих после
+        // импорта настроек exteraless оставались «показать реакции»/«ответ»/др. — реакция
+        // по двойному тапу работала только на своих сообщениях. Один раз ставим обе на реакцию.
+        if (!preferences.getBoolean("simgram_dt_reactions2", false)) {
+            preferences.edit()
+                    .putInt("DoubleTapAction", 1)
+                    .putInt("DoubleTapActionOut", 1)
+                    .putBoolean("simgram_dt_reactions", true)
+                    .putBoolean("simgram_dt_reactions2", true)
+                    .commit();
+            return;
+        }
+        if (preferences.getBoolean("simgram_dt_reactions", false)) {
             return;
         }
 
