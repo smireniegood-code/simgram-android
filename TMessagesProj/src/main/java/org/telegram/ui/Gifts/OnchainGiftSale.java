@@ -917,7 +917,7 @@ public class OnchainGiftSale {
     }
 
     public static String giftName(TL_stars.StarGift gift) {
-        return gift.title + " #" + LocaleController.formatNumber(gift.num, ',');
+        return gift.title + " #" + app.simgram.gifts.SimGift.serial(gift);
     }
 
     // Attached to the current fragment: the sheets that started the transfer are usually closed by now.

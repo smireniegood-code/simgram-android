@@ -933,7 +933,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
                             onchainOfferRibbon.setText(10, getString(R.string.GiftOnchainOfferRibbonSold), false);
                         } else {
                             onchainOfferRibbon.setBackdrop(findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class), false, false);
-                            onchainOfferRibbon.setText(9, "#" + LocaleController.formatNumber(((TL_stars.TL_starGiftUnique) gift).num, ','), true);
+                            onchainOfferRibbon.setText(9, "#" + app.simgram.gifts.SimGift.serial(gift), true);
                         }
                     }
                 } else if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionSetChatTheme) {
@@ -2698,7 +2698,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
                 final TLRPC.TL_messageActionSetChatTheme action = (TLRPC.TL_messageActionSetChatTheme) messageObject.messageOwner.action;
                 final TLRPC.TL_chatThemeUniqueGift chatThemeUniqueGift = (TLRPC.TL_chatThemeUniqueGift) action.theme;
                 final TL_stars.StarGift gift = chatThemeUniqueGift.gift;
-                final String giftTitle = gift.title + " #" + LocaleController.formatNumber(gift.num, ',');
+                final String giftTitle = gift.title + " #" + app.simgram.gifts.SimGift.serial(gift);
 
                 final long fromDialogId = messageObject.getFromChatId();
                 final boolean isUserSelf = UserConfig.getInstance(currentAccount).getClientUserId() == fromDialogId;

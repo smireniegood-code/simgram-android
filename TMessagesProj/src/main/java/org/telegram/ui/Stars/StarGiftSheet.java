@@ -1283,7 +1283,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final TL_stars.TL_starGiftUnique gift = getUniqueGift();
         if (gift == null) return;
         final long owner_id = gift.owner_id != null ? DialogObject.getPeerDialogId(gift.owner_id) : DialogObject.getPeerDialogId(gift.host_id);
-        final String product = gift.title + " #" + LocaleController.formatNumber(gift.num, ',');
+        final String product = gift.title + " #" + app.simgram.gifts.SimGift.serial(gift);
         wearTitle.setText(LocaleController.formatString(R.string.Gift2WearTitle, product));
         SpannableStringBuilder buttonText = new SpannableStringBuilder(getString(R.string.Gift2WearStart));
         if (!UserConfig.getInstance(currentAccount).isPremium()) {
@@ -1307,7 +1307,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final TL_stars.TL_starGiftUnique gift = getUniqueGift();
         if (gift == null) return this;
         final long dialogId = gift.owner_id != null ? DialogObject.getPeerDialogId(gift.owner_id) : DialogObject.getPeerDialogId(gift.host_id);
-        final String product = gift.title + " #" + LocaleController.formatNumber(gift.num, ',');
+        final String product = gift.title + " #" + app.simgram.gifts.SimGift.serial(gift);
         wearTitle.setText(LocaleController.formatString(R.string.Gift2WearTitle, product));
         SpannableStringBuilder buttonText = new SpannableStringBuilder(getString(R.string.Gift2WearStart));
         if (dialogId == UserConfig.getInstance(currentAccount).getClientUserId() && !UserConfig.getInstance(currentAccount).isPremium()) {
@@ -4544,6 +4544,14 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 Browser.openUrlInSystemBrowser(getContext(), MessagesController.getInstance(currentAccount).config.tonBlockchainExplorerUrl.get() + gift_address);
             }), true, dp(8f / 3f), dp(.66f)));
             afterTableTextView.setVisibility(View.VISIBLE);
+        } else if (walletTransaction == null && simChainGift(gift)) {
+            // Simgram: every collectible lives in Simgram Chain — the same footer as a gift in TON blockchain
+            final String simNft = app.simgram.gifts.SimGift.nftAddress(gift.slug);
+            afterTableTextView.setText(AndroidUtilities.replaceArrows(AndroidUtilities.replaceSingleTag(getString(R.string.SimGiftInChain), () -> {
+                Browser.openInTelegramBrowser(getContext(), app.simgram.gifts.SimGift.EXPLORER_NFT_URL + simNft, null);
+            }), true, dp(8f / 3f), dp(.66f)));
+            ThemeBind.textColor(afterTableTextView, Theme.key_dialogTextGray2, resourcesProvider);
+            afterTableTextView.setVisibility(View.VISIBLE);
         } else {
             afterTableTextView.setVisibility(View.GONE);
         }
@@ -4826,7 +4834,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final long owner_id = DialogObject.getPeerDialogId(gift.owner_id);
         final long host_id = DialogObject.getPeerDialogId(gift.host_id);
 
-        title = gift.title + " #" + LocaleController.formatNumber(gift.num, ',');
+        title = gift.title + " #" + app.simgram.gifts.SimGift.serial(gift);
 
         if (!rolling && roller != null && roller.isRolling() && roller.rollingGift != null && roller.rollingGift.id != gift.id) {
             roller.detach();
@@ -4864,7 +4872,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         title.append(gift.title);
         title.append(" ");
         int fromIndex = title.length();
-        title.append("#" + LocaleController.formatNumber(gift.num, ','));
+        title.append("#" + app.simgram.gifts.SimGift.serial(gift));
         title.setSpan(new RelativeSizeSpan(0.85f), fromIndex, title.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         title.setSpan(new EllipsizeSpanAnimator.TextAlphaSpan(0xBE), fromIndex, title.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 
@@ -4925,6 +4933,23 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                     TableRow row = tableView.addRowUserWithEmojiStatus(getString(R.string.Gift2Owner), currentAccount, owner_id, () -> openProfile(owner_id));
                     ownerTextView = ((TableView.TableRowContent) row.getChildAt(1)).getChildAt(0);
                 }
+            }
+            if (simChainGift(gift)) {
+                // Simgram: chain addresses of the owner's wallet and of the NFT itself (monospace, tap = copy)
+                final String ownerWallet = owner_id > 0 ? app.simgram.gifts.SimGift.userAddress(owner_id) : null;
+                if (ownerWallet != null) {
+                    final TableRow row = addAddressRow(tableView, getString(R.string.SimGiftOwnerWallet), ownerWallet, resourcesProvider);
+                    row.setOnClickListener(v -> {
+                        AndroidUtilities.addToClipboard(ownerWallet);
+                        getBulletinFactory().createSimpleBulletin(R.raw.copy, getString(R.string.WalletAddressCopied)).show(false);
+                    });
+                }
+                final String nftAddress = app.simgram.gifts.SimGift.nftAddress(gift.slug);
+                final TableRow nftRow = addAddressRow(tableView, getString(R.string.SimGiftNftAddress), nftAddress, resourcesProvider);
+                nftRow.setOnClickListener(v -> {
+                    AndroidUtilities.addToClipboard(nftAddress);
+                    getBulletinFactory().createSimpleBulletin(R.raw.copy, getString(R.string.WalletAddressCopied)).show(false);
+                });
             }
         }
         addAttributeRow(findAttribute(gift.attributes, TL_stars.starGiftAttributeModel.class));
@@ -5163,7 +5188,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             }, () -> {
                 String product = "";
                 if (getGift() != null) {
-                    product = getGift().title + " #" + LocaleController.formatNumber(getGift().num, ',');
+                    product = getGift().title + " #" + app.simgram.gifts.SimGift.serial(getGift());
                 }
                 getBulletinFactory()
                     .createSimpleBulletin(R.raw.gift_upgrade, getString(R.string.Gift2UpgradedTitle), AndroidUtilities.replaceTags(formatString(R.string.Gift2UpgradedText, product)))
@@ -5263,7 +5288,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
                                 AndroidUtilities.runOnUIThread(() -> {
                                     getBulletinFactory()
-                                        .createSimpleBulletin(R.raw.ic_delete, AndroidUtilities.replaceTags(formatString(R.string.GiftRemovedDescription, gift.title + " #" + gift.num)))
+                                        .createSimpleBulletin(R.raw.ic_delete, AndroidUtilities.replaceTags(formatString(R.string.GiftRemovedDescription, gift.title + " #" + app.simgram.gifts.SimGift.serial(gift))))
                                         .show();
                                 });
                             } else if (err2 != null && "BALANCE_TOO_LOW".equalsIgnoreCase(err2.text)) {
@@ -5552,7 +5577,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final TL_stars.StarGift gift = getGift();
         if (gift instanceof TL_stars.TL_starGiftUnique) {
             final TL_stars.TL_starGiftUnique uniqueGift = (TL_stars.TL_starGiftUnique) gift;
-            return uniqueGift.title + " #" + LocaleController.formatNumber(uniqueGift.num, ',');
+            return uniqueGift.title + " #" + app.simgram.gifts.SimGift.serial(uniqueGift);
         }
         return "";
     }
@@ -5560,7 +5585,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     public static String getGiftName(TL_stars.StarGift gift) {
         if (gift instanceof TL_stars.TL_starGiftUnique) {
             final TL_stars.TL_starGiftUnique uniqueGift = (TL_stars.TL_starGiftUnique) gift;
-            return uniqueGift.title + " #" + LocaleController.formatNumber(uniqueGift.num, ',');
+            return uniqueGift.title + " #" + app.simgram.gifts.SimGift.serial(uniqueGift);
         } else if (gift instanceof TL_stars.TL_starGift) {
             if (!TextUtils.isEmpty(gift.title)) {
                 return gift.title;
@@ -6071,9 +6096,16 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     private String getLink() {
         final TL_stars.StarGift starGift = getGift();
         if (starGift instanceof TL_stars.TL_starGiftUnique && starGift.slug != null) {
-            return MessagesController.getInstance(currentAccount).linkPrefix + "/nft/" + starGift.slug;
+            // Simgram: readable link on our host, with the custom serial (Name-N / Name-<serial>-N)
+            return app.simgram.gifts.SimGift.link(starGift);
         }
         return null;
+    }
+
+    /** Simgram: a collectible owned inside Simgram (not exported/hosted) — shown as a gift in Simgram Chain. */
+    private static boolean simChainGift(TL_stars.StarGift gift) {
+        return gift instanceof TL_stars.TL_starGiftUnique && !TextUtils.isEmpty(gift.slug)
+                && TextUtils.isEmpty(gift.owner_address) && TextUtils.isEmpty(gift.gift_address) && gift.host_id == null;
     }
 
     private void openInProfile() {
@@ -10871,7 +10903,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             for (int i = 0; i < this.gifts.length; ++i) {
                 if (this.gifts[i] != null && this.gifts[i].getGift() != null) {
                     final TL_stars.StarGift gift = this.gifts[i].getGift();
-                    craftingSubtitleView.setText(gift.title + " #" + LocaleController.formatNumber(gift.num, ','));
+                    craftingSubtitleView.setText(gift.title + " #" + app.simgram.gifts.SimGift.serial(gift));
                     break;
                 }
             }
@@ -11116,7 +11148,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                         AndroidUtilities.replaceTags(getString(R.string.GiftCraftText1)), "\n",
                         gift,
                         " ",
-                        AndroidUtilities.replaceTags(formatString(R.string.GiftCraftText2, collectionTitle, LocaleController.formatNumber(firstGift.num, ',')))
+                        AndroidUtilities.replaceTags(formatString(R.string.GiftCraftText2, collectionTitle, app.simgram.gifts.SimGift.serial(firstGift)))
                     ));
                 } else {
                     final SpannableString gift = new SpannableString("x");

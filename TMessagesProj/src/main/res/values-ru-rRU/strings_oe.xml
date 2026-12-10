@@ -65,4 +65,7 @@
     <string name="OEProfileJoinDateUnknown">Дата вступления недоступна</string>
     <string name="AppIconsSelect">Выбрать</string>
     <string name="AppIconsKeep">Оставить эту</string>
+    <string name="SimGiftInChain">Этот подарок записан в блокчейне Simgram. **Смотреть >**</string>
+    <string name="SimGiftOwnerWallet">Кошелёк владельца</string>
+    <string name="SimGiftNftAddress">Адрес NFT</string>
 </resources>

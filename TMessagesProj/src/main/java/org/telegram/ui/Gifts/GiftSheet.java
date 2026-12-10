@@ -1587,7 +1587,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 walletOnCard = onCard;
                 TL_stars.TL_starGiftUnique gift = getUniqueStarGift();
                 if (gift != null) {
-                    final CharSequence text = onCard ? getString(R.string.WalletGiftOnCard) : "#" + LocaleController.formatNumber(gift.num, ',');
+                    final CharSequence text = onCard ? getString(R.string.WalletGiftOnCard) : "#" + app.simgram.gifts.SimGift.serial(gift);
                     if (animated) ribbon.setTextAnimated(text, true);
                     else ribbon.setText(text, true);
                 }
@@ -2279,7 +2279,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                         ribbonStrokeThemed = false;
                         ribbon.setBackdrop(findAttribute(userGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class));
 //                        if (pinned) {
-                            ribbon.setText("#" + LocaleController.formatNumber(userGift.gift.num, ','), true);
+                            ribbon.setText("#" + app.simgram.gifts.SimGift.serial(userGift.gift), true);
 //                        } else {
 //                            ribbon.setText(formatString(R.string.Gift2Limited1OfRibbon, AndroidUtilities.formatWholeNumber(userGift.gift.availability_issued, 0)), true);
 //                        }
@@ -2302,7 +2302,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                     ribbon.setBackdrop(findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class));
                     ribbon.setStrokeColor(0);
                     ribbonStrokeThemed = false;
-                    ribbon.setText("#" + LocaleController.formatNumber(gift.num, ','), true);
+                    ribbon.setText("#" + app.simgram.gifts.SimGift.serial(gift), true);
                 } else if (allowResaleInGifts && gift.availability_resale > 0) {
                     ribbon.setVisibility(View.VISIBLE);
                     setRibbonColorKey(Theme.key_color_green);

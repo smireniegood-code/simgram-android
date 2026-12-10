@@ -2915,7 +2915,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
         item.address = gift.gift_address;
         item.owner_address = getAddress();
         item.index = "";
-        item.name = gift.title + " #" + gift.num;
+        item.name = gift.title + " #" + app.simgram.gifts.SimGift.serial(gift);
         item.gift = gift;
         return item;
     }
@@ -3014,7 +3014,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
         item.address = unique.gift_address == null ? "" : unique.gift_address;
         item.owner_address = "";
         item.index = "";
-        item.name = unique.title + " #" + unique.num;
+        item.name = unique.title + " #" + app.simgram.gifts.SimGift.serial(unique);
         item.gift = unique;
         return item;
     }

@@ -2464,7 +2464,7 @@ public class MessagesController extends BaseController implements NotificationCe
         final TL_stars.starGiftAttributeModel model = findAttribute(gift.attributes, TL_stars.starGiftAttributeModel.class);
         final TL_stars.starGiftAttributeBackdrop backdrop = findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
         final TL_stars.starGiftAttributePattern pattern = findAttribute(gift.attributes, TL_stars.starGiftAttributePattern.class);
-        status.title = gift.title + " #" + gift.num;
+        status.title = gift.title + " #" + app.simgram.gifts.SimGift.serial(gift);
         if (model != null) {
             status.document_id = model.document.id;
         }

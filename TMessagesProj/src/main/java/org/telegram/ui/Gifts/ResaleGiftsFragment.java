@@ -1289,7 +1289,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                     list.removeGift(boughtGift);
                     if (dialogId == UserConfig.getInstance(currentAccount).getClientUserId()) {
                         BulletinFactory.of(this)
-                            .createSimpleBulletin(boughtGift.getDocument(), getString(R.string.BoughtResoldGiftTitle), formatString(R.string.BoughtResoldGiftText, boughtGift.title + " #" + LocaleController.formatNumber(boughtGift.num, ',')))
+                            .createSimpleBulletin(boughtGift.getDocument(), getString(R.string.BoughtResoldGiftTitle), formatString(R.string.BoughtResoldGiftText, boughtGift.title + " #" + app.simgram.gifts.SimGift.serial(boughtGift)))
                             .hideAfterBottomSheet(false)
                             .show();
                     } else {
@@ -3202,7 +3202,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                 if (form == null) return;
                 final StarGiftSheet.PaymentFormState initial = new StarGiftSheet.PaymentFormState(currency, form);
 
-                new StarGiftSheet.ResaleBuyTransferAlert(getContext(), resourcesProvider, gift, initial, currentAccount, to, gift.title + " #" + LocaleController.formatNumber(gift.num, ','), true, (state, progress) -> {
+                new StarGiftSheet.ResaleBuyTransferAlert(getContext(), resourcesProvider, gift, initial, currentAccount, to, gift.title + " #" + app.simgram.gifts.SimGift.serial(gift), true, (state, progress) -> {
                     progress.init();
                     StarsController.getInstance(currentAccount, state.currency).buyResellingGift(state.form, gift, to, (status, err) -> {
                         progress.end();

@@ -92,4 +92,7 @@
     <string name="OEProfileJoinedChannel">You subscribed to **%1$s** on %2$s</string>
     <string name="OEProfileChatCreated">**%1$s** was created on %2$s</string>
     <string name="OEProfileJoinDateUnknown">Join date is unavailable</string>
+    <string name="SimGiftInChain">This gift is recorded in Simgram Chain. **View >**</string>
+    <string name="SimGiftOwnerWallet">Owner wallet</string>
+    <string name="SimGiftNftAddress">NFT address</string>
 </resources>

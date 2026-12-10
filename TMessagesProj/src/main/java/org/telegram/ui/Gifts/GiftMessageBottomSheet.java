@@ -488,7 +488,7 @@ public class GiftMessageBottomSheet extends BottomSheet {
         if (HintsController.Hint.GiftMessageHint.show()) {
             HintsController.Hint.GiftMessageHint.increment();
             final TLObject toObject = MessagesController.getInstance(currentAccount).getUserOrChat(toDialogId);
-            final String giftName = gift.title + " #" + LocaleController.formatNumber(gift.num, ',');
+            final String giftName = gift.title + " #" + app.simgram.gifts.SimGift.serial(gift);
 
             BulletinFactory.of(container, resourcesProvider).createUsersBulletin(toObject,
                             LocaleController.getString(R.string.GiftMessageAddTitle),

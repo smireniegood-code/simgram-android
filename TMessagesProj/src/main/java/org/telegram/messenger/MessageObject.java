@@ -5618,7 +5618,7 @@ public class MessageObject {
                             messageText = replaceWithLink(messageText, "un1", obj);
                             messageText = replaceWithLink(messageText, "un2", peer);
                         } else if (action.assigned) {
-                            String giftName = action.gift.title + " #" + LocaleController.formatNumber(action.gift.num, ',');
+                            String giftName = action.gift.title + " #" + app.simgram.gifts.SimGift.serial(action.gift);
                             messageText = replaceWithLink(AndroidUtilities.replaceTags(formatString(R.string.ActionUniqueGiftTransferOutboundAssigned, giftName)), "un1", obj);
                         } else {
                             messageText = replaceWithLink(AndroidUtilities.replaceTags(getString(isOutOwner() ? R.string.ActionUniqueGiftTransferOutbound : R.string.ActionUniqueGiftTransferInbound)), "un1", obj);
@@ -6312,7 +6312,7 @@ public class MessageObject {
                 } else if (messageOwner.action instanceof TLRPC.TL_messageActionStarGiftPurchaseOffer) {
                     final TLRPC.TL_messageActionStarGiftPurchaseOffer action = (TLRPC.TL_messageActionStarGiftPurchaseOffer) messageOwner.action;
                     final AmountUtils.Amount amount = AmountUtils.Amount.ofSafe(action.price);
-                    final String giftTitle = action.gift.title + " #" + LocaleController.formatNumber(action.gift.num, ',');
+                    final String giftTitle = action.gift.title + " #" + app.simgram.gifts.SimGift.serial(action.gift);
                     final String userName = DialogObject.getShortName(getUser(users, sUsers, DialogObject.getPeerDialogId(messageOwner.peer_id)));
 
                     SpannableStringBuilder ssb = new SpannableStringBuilder();
@@ -6338,7 +6338,7 @@ public class MessageObject {
                 } else if (messageOwner.action instanceof TLRPC.TL_messageActionStarGiftPurchaseOfferDeclined) {
                     final TLRPC.TL_messageActionStarGiftPurchaseOfferDeclined action = (TLRPC.TL_messageActionStarGiftPurchaseOfferDeclined) messageOwner.action;
                     final AmountUtils.Amount amount = AmountUtils.Amount.ofSafe(action.price);
-                    final String giftName = action.gift.title + " #" + LocaleController.formatNumber(action.gift.num, ',');
+                    final String giftName = action.gift.title + " #" + app.simgram.gifts.SimGift.serial(action.gift);
                     final String userName = DialogObject.getShortName(getUser(users, sUsers, DialogObject.getPeerDialogId(messageOwner.peer_id)));
                     final String amountFmt = amount.asFormatString();
 

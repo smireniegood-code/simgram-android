@@ -750,7 +750,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
 
                             if (dialogId == UserConfig.getInstance(currentAccount).getClientUserId()) {
                                 BulletinFactory.of(parent.fragment)
-                                    .createSimpleBulletin(boughtGift.getDocument(), getString(R.string.BoughtResoldGiftTitle), formatString(R.string.BoughtResoldGiftText, boughtGift.title + " #" + LocaleController.formatNumber(boughtGift.num, ',')))
+                                    .createSimpleBulletin(boughtGift.getDocument(), getString(R.string.BoughtResoldGiftTitle), formatString(R.string.BoughtResoldGiftText, boughtGift.title + " #" + app.simgram.gifts.SimGift.serial(boughtGift)))
                                     .hideAfterBottomSheet(false)
                                     .show();
                             } else {

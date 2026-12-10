@@ -37,7 +37,7 @@ public final class SimLinks {
     public static final String WALLET_URL = BASE + "/wallet/";
 
     /** Gift link slug: Name-N or Name-sx<hex>-N (custom display serial). */
-    private static final Pattern GIFT_SLUG = Pattern.compile("gc-[0-9a-f]+(?:-sx[0-9a-f]+)?-\\d{1,9}|[A-Za-z][A-Za-z0-9]*(?:-sx[0-9a-fA-F]+)?-\\d{1,9}");
+    private static final Pattern GIFT_SLUG = Pattern.compile("gc-[0-9a-f]+(?:-sx[0-9a-f]+)?-\\d{1,9}|[A-Za-z][A-Za-z0-9]*-[^/]{1,64}");
 
     private static final String[] DEFAULT_ZONES = {"sim", "nft", "gram"};
     private static final String PREFS = "simgram_links";
@@ -297,7 +297,7 @@ public final class SimLinks {
         new Thread(() -> {
             String real = null;
             try {
-                JSONObject j = parse(httpGet(BASE + "/wallet/api/gift?slug=" + Uri.encode(pretty)));
+                JSONObject j = parse(httpGet(BASE + "/chain/api/nft/" + Uri.encode(pretty)));
                 if (j != null) {
                     real = nonEmpty(j.optString("slug", null));
                 }

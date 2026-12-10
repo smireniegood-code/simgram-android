@@ -137,7 +137,7 @@ public class GiftOfferSheet extends BottomSheet {
         this.currentAccount = currentAccount;
         this.dialogId = dialogId;
         this.giftUnique = giftUnique;
-        this.giftName = giftUnique.title + " #" + LocaleController.formatNumber(giftUnique.num, ',');
+        this.giftName = giftUnique.title + " #" + app.simgram.gifts.SimGift.serial(giftUnique);
         this.closeParentSheet = closeParentSheet;
 
         waitingKeyboard = true;
@@ -687,7 +687,7 @@ public class GiftOfferSheet extends BottomSheet {
         final AmountUtils.Amount amountWithFee = getAmountMinusFee(currentAccount, amount);
 
         final TL_stars.StarGift gift = offer.gift;
-        final String giftName = gift.title + " #" + LocaleController.formatNumber(gift.num, ',');
+        final String giftName = gift.title + " #" + app.simgram.gifts.SimGift.serial(gift);
 
         final TLObject obj;
         if (dialogId >= 0) {
